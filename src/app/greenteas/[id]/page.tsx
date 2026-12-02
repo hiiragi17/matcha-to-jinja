@@ -14,6 +14,7 @@ import { ApiError, getGreentea } from "@/lib/api";
 import { auth } from "@/lib/auth";
 import { hasImage } from "@/lib/utils/image";
 import { buildSpotMetadata } from "@/lib/utils/metadata";
+import { isSafeExternalUrl } from "@/lib/utils/safeExternalUrl";
 import type { GreenteaDetail } from "@/types";
 
 type RouteParams = { id: string };
@@ -155,14 +156,18 @@ export default async function GreenteaDetailPage({
           )}
           {greentea.homepage && (
             <InfoRow label="HP">
-              <a
-                href={greentea.homepage}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="break-all text-olive underline underline-offset-4 hover:text-olive-dark"
-              >
-                {greentea.homepage}
-              </a>
+              {isSafeExternalUrl(greentea.homepage) ? (
+                <a
+                  href={greentea.homepage}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all text-olive underline underline-offset-4 hover:text-olive-dark"
+                >
+                  {greentea.homepage}
+                </a>
+              ) : (
+                <span className="break-all text-muted">{greentea.homepage}</span>
+              )}
             </InfoRow>
           )}
         </dl>

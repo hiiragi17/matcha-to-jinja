@@ -14,6 +14,7 @@ import { ApiError, getTemple } from "@/lib/api";
 import { auth } from "@/lib/auth";
 import { hasImage } from "@/lib/utils/image";
 import { buildSpotMetadata } from "@/lib/utils/metadata";
+import { isSafeExternalUrl } from "@/lib/utils/safeExternalUrl";
 import type { TempleDetail } from "@/types";
 
 type RouteParams = { id: string };
@@ -41,16 +42,6 @@ export async function generateMetadata(
     return await buildSpotMetadata(temple.name, temple.description, parent);
   } catch {
     return { title: "神社の詳細" };
-  }
-}
-
-// 外部リンクとして表示してよい URL かを判定する（javascript: 等の危険スキームを除外）。
-function isSafeExternalUrl(url: string): boolean {
-  try {
-    const { protocol } = new URL(url);
-    return protocol === "http:" || protocol === "https:";
-  } catch {
-    return false;
   }
 }
 
