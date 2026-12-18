@@ -18,10 +18,10 @@ updates:
     cooldown:
       default-days: 3
     ignore:
-      # Vercel の Node.js は 24。型定義のメジャーを実行環境より先に進めない
-      # (Node 25 以降にしかない API を型チェックで見逃すため)。Node を上げるときに外す
+      # Vercel の Node.js は 26。型定義のメジャーを実行環境より先に進めない
+      # (Node 27 以降にしかない API を型チェックで見逃すため)。Node を上げるときに上限も合わせて上げる
       - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+        versions: [">=27"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
