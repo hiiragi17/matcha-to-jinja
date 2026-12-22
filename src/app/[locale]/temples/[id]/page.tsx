@@ -40,7 +40,7 @@ export async function generateMetadata(
   const { id, locale } = await params;
   try {
     const { temple } = await getTemple(id, undefined, locale);
-    return await buildSpotMetadata(temple.name, temple.description, parent);
+    return await buildSpotMetadata(temple.name, temple.description, parent, locale);
   } catch {
     return { title: "神社の詳細" };
   }

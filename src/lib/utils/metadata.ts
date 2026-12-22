@@ -11,6 +11,7 @@ export async function buildSpotMetadata(
   name: string,
   description: string,
   parent: ResolvingMetadata,
+  locale: string,
 ): Promise<Metadata> {
   const resolvedParent = await parent;
   const ogImages = resolvedParent.openGraph?.images ?? [];
@@ -21,7 +22,7 @@ export async function buildSpotMetadata(
     description,
     openGraph: {
       type: "article",
-      locale: "ja_JP",
+      locale: locale === "en" ? "en_US" : "ja_JP",
       siteName: SITE_NAME,
       title: name,
       description,

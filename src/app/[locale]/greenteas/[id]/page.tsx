@@ -40,7 +40,7 @@ export async function generateMetadata(
   const { id, locale } = await params;
   try {
     const { greentea } = await getGreentea(id, undefined, locale);
-    return await buildSpotMetadata(greentea.name, greentea.description, parent);
+    return await buildSpotMetadata(greentea.name, greentea.description, parent, locale);
   } catch {
     return { title: "抹茶店の詳細" };
   }

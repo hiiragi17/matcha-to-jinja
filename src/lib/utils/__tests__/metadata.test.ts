@@ -21,6 +21,7 @@ describe("buildSpotMetadata", () => {
       "中村藤吉本店",
       "宇治の老舗抹茶店。",
       fakeParent([], []),
+      "ja",
     );
 
     expect(meta.title).toBe("中村藤吉本店");
@@ -39,6 +40,7 @@ describe("buildSpotMetadata", () => {
       "伏見稲荷大社",
       "千本鳥居の神社。",
       fakeParent(ogImages, twitterImages),
+      "ja",
     );
 
     expect(meta.openGraph?.images).toBe(ogImages);
@@ -46,7 +48,7 @@ describe("buildSpotMetadata", () => {
   });
 
   it("openGraph は article / ja_JP / siteName を持つ", async () => {
-    const meta = await buildSpotMetadata("店名", "説明", fakeParent([], []));
+    const meta = await buildSpotMetadata("店名", "説明", fakeParent([], []), "ja");
 
     expect(meta.openGraph).toMatchObject({
       type: "article",
@@ -56,10 +58,16 @@ describe("buildSpotMetadata", () => {
     expect(meta.twitter).toMatchObject({ card: "summary_large_image" });
   });
 
+  it("英語ページでは openGraph.locale を en_US にする", async () => {
+    const meta = await buildSpotMetadata("Name", "About", fakeParent([], []), "en");
+
+    expect(meta.openGraph).toMatchObject({ locale: "en_US" });
+  });
+
   it("親に画像が無くても空配列にフォールバックして壊れない", async () => {
     const empty = Promise.resolve({}) as unknown as ResolvingMetadata;
 
-    const meta = await buildSpotMetadata("店名", "説明", empty);
+    const meta = await buildSpotMetadata("店名", "説明", empty, "ja");
 
     expect(meta.openGraph?.images).toEqual([]);
     expect(meta.twitter?.images).toEqual([]);
