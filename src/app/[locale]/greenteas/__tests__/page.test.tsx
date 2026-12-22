@@ -37,7 +37,7 @@ describe("/greenteas page — SSR 境界", () => {
       greenteas: [],
       meta: { current_page: 5, total_pages: 5, total_count: 50 },
     });
-    const { default: Page } = await import("@/app/greenteas/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
     await expect(
       Page({ searchParams: Promise.resolve({ page: "9" }) }),
@@ -51,7 +51,7 @@ describe("/greenteas page — SSR 境界", () => {
       greenteas: [],
       meta: { current_page: 3, total_pages: 3, total_count: 30 },
     });
-    const { default: Page } = await import("@/app/greenteas/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
     await expect(
       Page({
@@ -72,7 +72,7 @@ describe("/greenteas page — SSR 境界", () => {
       greenteas: [],
       meta: { current_page: 2, total_pages: 2, total_count: 20 },
     });
-    const { default: Page } = await import("@/app/greenteas/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
     await expect(
       Page({
@@ -94,7 +94,7 @@ describe("/greenteas page — SSR 境界", () => {
       greenteas: [],
       meta: { current_page: 1, total_pages: 1, total_count: 3 },
     });
-    const { default: Page } = await import("@/app/greenteas/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
     await Page({ searchParams: Promise.resolve({ genre: "" }) });
 
@@ -109,7 +109,7 @@ describe("/greenteas page — SSR 境界", () => {
       greenteas: [],
       meta: { current_page: 2, total_pages: 5, total_count: 50 },
     });
-    const { default: Page } = await import("@/app/greenteas/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
     await Page({ searchParams: Promise.resolve({ page: "2" }) });
     expect(redirectMock).not.toHaveBeenCalled();
@@ -120,7 +120,7 @@ describe("/greenteas page — SSR 境界", () => {
       greenteas: [],
       meta: { current_page: 1, total_pages: 0, total_count: 0 },
     });
-    const { default: Page } = await import("@/app/greenteas/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
     await Page({ searchParams: Promise.resolve({ page: "5" }) });
     expect(redirectMock).not.toHaveBeenCalled();

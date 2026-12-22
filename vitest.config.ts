@@ -14,6 +14,9 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_USE_MOCK: "false",
     },
+    // next-intl/middleware は next/server を拡張子なしで import しており、Node の ESM 解決では
+    // 見つからない。Vite 側でバンドル（解決）させる。
+    server: { deps: { inline: ["next-intl"] } },
     include: ["src/**/*.{test,spec}.{ts,tsx}", "tests/**/*.{test,spec}.{ts,tsx}"],
     exclude: ["node_modules", ".next", "tests/e2e/**"],
     coverage: {

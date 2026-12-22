@@ -24,6 +24,7 @@
 - ESLint 9（`eslint-config-next` の core-web-vitals / typescript）
 - SWR — データフェッチ/キャッシュ
 - react-icons — アイコン
+- next-intl — 多言語化（ja / en）。詳細は「多言語化（i18n）」
 - next-auth v5（beta）— OAuth（Google / LINE）フロー管理
 - react-hook-form + zod + @hookform/resolvers — フォーム
 - @vis.gl/react-google-maps — 地図
@@ -35,7 +36,7 @@
 
 ```
 src/
-  app/
+  app/                        # 以下のページ群は src/app/[locale]/ 配下（api/・manifest・OGP 画像・favicon は直下）
     page.tsx                  # トップ
     greenteas/                # 抹茶店 一覧 + [id]/ 詳細
     temples/                  # 神社 一覧 + [id]/ 詳細
@@ -96,6 +97,19 @@ src/
 | マイページ | CSR | 認証必須・SEO不要 |
 | モデルコース（一覧/詳細/作成/編集） | CSR | 全 API が JWT 認証必須・自分のデータのみ、SEO不要 |
 | ログイン / 利用規約 / プライバシー | SSG | 静的 |
+
+## 多言語化（i18n）
+
+next-intl（`ja` 既定 / `en`）。追跡 issue は #191、API 側は greentea_temple#384。
+
+- **ルーティング**: ページは `src/app/[locale]/` 配下。`localePrefix: "as-needed"` なので ja は既存 URL のまま、en は `/en/...`。設定は `src/i18n/routing.ts`、`src/proxy.ts`（Next 16 では middleware ではなく proxy）がロケールを解決する。
+- **自動振り分けはオフ**（`localeDetection: false`）: 文言の英語化が終わるまで `Accept-Language` では `/en` に飛ばさない。言語切替 UI を入れる PR で有効にする。
+- **ナビゲーション**: 新規・改修するコードでは `next/link` / `next/navigation` ではなく `@/i18n/navigation` の `Link` / `redirect` / `usePathname` / `useRouter` を使う（ロケール接頭辞を自動で付け外しする）。
+- **メッセージ**: `src/messages/{ja,en}.json`。ja を正とし、`src/types/next-intl.d.ts` で en が同じ形であることを型で縛る。
+- **静的レンダリングを保つ**: ページ・レイアウトで next-intl の API を使うときは、先に `setRequestLocale(locale)` を呼ぶ（呼ばないとリクエストヘッダーを読んで動的レンダリングになる）。`src/app/not-found.tsx` も同様の理由でヘッダーを読まない（読むと全ページが動的になる）。
+- **404**: 存在しない URL は `src/app/not-found.tsx`（`<html>` から自前で描画。ロケールを特定できないため既定の ja 固定）、ページ内の `notFound()` は `src/app/[locale]/not-found.tsx`。`[locale]/[...rest]/page.tsx` でキャッチする方式は、Next 16 でサーバー描画されず（`<html id="__next_error__">` に落ちてクライアント描画になる）使えない。
+- **proxy の除外**: `api` / `_next` / 拡張子付きファイルに加え、拡張子のない `opengraph-image` / `twitter-image` も除外している（書き換えられると 404 になる）。メタデータ画像を増やしたら `src/proxy.ts` の matcher と `src/i18n/__tests__/routing.test.ts` に足すこと。
+- **管理画面（/admin）は翻訳対象外**（日本語のまま）。
 
 ## コーディング規約
 

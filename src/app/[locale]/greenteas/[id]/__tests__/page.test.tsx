@@ -38,7 +38,7 @@ beforeEach(() => {
 describe("/greenteas/[id] page — SSR 境界", () => {
   it("getGreentea が ApiError(404) を投げると notFound() が呼ばれる", async () => {
     getGreenteaMock.mockRejectedValueOnce(new ApiError(404, null));
-    const { default: Page } = await import("@/app/greenteas/[id]/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/[id]/page");
 
     await expect(
       Page({ params: Promise.resolve({ id: "999" }) }),
@@ -49,7 +49,7 @@ describe("/greenteas/[id] page — SSR 境界", () => {
 
   it("404 以外の ApiError はそのまま伝播する（notFound は呼ばない）", async () => {
     getGreenteaMock.mockRejectedValueOnce(new ApiError(500, null));
-    const { default: Page } = await import("@/app/greenteas/[id]/page");
+    const { default: Page } = await import("@/app/[locale]/greenteas/[id]/page");
 
     await expect(
       Page({ params: Promise.resolve({ id: "1" }) }),
