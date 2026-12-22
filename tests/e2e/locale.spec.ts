@@ -83,3 +83,31 @@ test.describe("ロケールのルーティング", () => {
     }
   });
 });
+
+test.describe("/en を保ったまま移動できる", () => {
+  test("フッターと一覧のリンクが /en 付きになる", async ({ page }) => {
+    await page.goto("/en");
+    await expect(
+      page.locator("footer").getByRole("link", { name: "利用規約" }),
+    ).toHaveAttribute("href", "/en/terms");
+    await expect(
+      page.locator("footer").getByRole("link", { name: "プライバシー" }),
+    ).toHaveAttribute("href", "/en/privacy");
+
+    await page.goto("/en/greenteas");
+    await expect(page.locator("main a[href^='/en/greenteas/']").first()).toBeVisible();
+    await expect(page.locator("main a[href^='/greenteas']")).toHaveCount(0);
+  });
+
+  test("ログイン画面のリンクが /en 付きで、ログイン後も /en に戻る", async ({
+    page,
+  }) => {
+    await page.goto("/en/auth/login?callbackUrl=%2Fgreenteas");
+    await expect(
+      page.locator("main").getByRole("link", { name: "利用規約" }),
+    ).toHaveAttribute("href", "/en/terms");
+
+    await page.getByRole("button", { name: /モックでログイン/ }).click();
+    await expect(page).toHaveURL(/\/en\/greenteas$/);
+  });
+});

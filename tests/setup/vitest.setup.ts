@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { afterAll, afterEach, beforeAll } from "vitest";
+import { afterAll, afterEach, beforeAll, vi } from "vitest";
 import { server } from "../msw/server";
 
 beforeAll(() => {
@@ -12,4 +12,17 @@ afterEach(() => {
 
 afterAll(() => {
   server.close();
+});
+
+// next-intl の Link / useRouter はロケールの Provider を必要とするため、単体テストでは
+// Next.js 本体のものに置き換える（各テストの next/navigation のモックがそのまま効く）。
+// ロケール接頭辞の付与は E2E で確認する。
+vi.mock("@/i18n/navigation", async () => {
+  const navigation = await import("next/navigation");
+  const { default: Link } = await import("next/link");
+  return {
+    Link,
+    useRouter: () => navigation.useRouter(),
+    usePathname: () => navigation.usePathname(),
+  };
 });

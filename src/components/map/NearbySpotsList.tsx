@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ChawanIcon, ToriiIcon } from "../brand/icons";
 import { formatWalkingMinutes } from "@/lib/utils/format";
 import type { NearbySpot } from "@/types";

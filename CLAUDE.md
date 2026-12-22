@@ -104,7 +104,7 @@ next-intl（`ja` 既定 / `en`）。追跡 issue は #191、API 側は greentea_
 
 - **ルーティング**: ページは `src/app/[locale]/` 配下。`localePrefix: "as-needed"` なので ja は既存 URL のまま、en は `/en/...`。設定は `src/i18n/routing.ts`、`src/proxy.ts`（Next 16 では middleware ではなく proxy）がロケールを解決する。
 - **自動振り分けはオフ**（`localeDetection: false`）: 文言の英語化が終わるまで `Accept-Language` では `/en` に飛ばさない。言語切替 UI を入れる PR で有効にする。
-- **ナビゲーション**: 新規・改修するコードでは `next/link` / `next/navigation` ではなく `@/i18n/navigation` の `Link` / `redirect` / `usePathname` / `useRouter` を使う（ロケール接頭辞を自動で付け外しする）。
+- **ナビゲーション**: 新規・改修するコードでは `next/link` / `next/navigation` ではなく `@/i18n/navigation` の `Link` / `usePathname` / `useRouter` を使う（ロケール接頭辞を自動で付け外しする）。サーバー側の `redirect` や `signIn` の戻り先は `next/navigation` と `@/i18n/localize-path` の `localizePath` を組み合わせる。
 - **メッセージ**: `src/messages/{ja,en}.json`。ja を正とし、`src/types/next-intl.d.ts` で en が同じ形であることを型で縛る。
 - **静的レンダリングを保つ**: ページ・レイアウトで next-intl の API を使うときは、先に `setRequestLocale(locale)` を呼ぶ（呼ばないとリクエストヘッダーを読んで動的レンダリングになる）。`src/app/not-found.tsx` も同様の理由でヘッダーを読まない（読むと全ページが動的になる）。
 - **404**: 存在しない URL は `src/app/not-found.tsx`（`<html>` から自前で描画。ロケールを特定できないため既定の ja 固定）、ページ内の `notFound()` は `src/app/[locale]/not-found.tsx`。`[locale]/[...rest]/page.tsx` でキャッチする方式は、Next 16 でサーバー描画されず（`<html id="__next_error__">` に落ちてクライアント描画になる）使えない。

@@ -40,7 +40,7 @@ describe("/temples page — SSR 境界", () => {
     const { default: Page } = await import("@/app/[locale]/temples/page");
 
     await expect(
-      Page({ searchParams: Promise.resolve({ page: "10" }) }),
+      Page({ params: Promise.resolve({ locale: "ja" }), searchParams: Promise.resolve({ page: "10" }) }),
     ).rejects.toThrow(/NEXT_REDIRECT/);
 
     expect(redirectMock).toHaveBeenCalledWith("/temples?page=4");
@@ -53,7 +53,7 @@ describe("/temples page — SSR 境界", () => {
     });
     const { default: Page } = await import("@/app/[locale]/temples/page");
 
-    await Page({ searchParams: Promise.resolve({ page: "5" }) });
+    await Page({ params: Promise.resolve({ locale: "ja" }), searchParams: Promise.resolve({ page: "5" }) });
     expect(redirectMock).not.toHaveBeenCalled();
   });
 
@@ -66,6 +66,7 @@ describe("/temples page — SSR 境界", () => {
 
     await expect(
       Page({
+        params: Promise.resolve({ locale: "ja" }),
         searchParams: Promise.resolve({ page: "9", q: "清水", area: "1" }),
       }),
     ).rejects.toThrow(/NEXT_REDIRECT/);
@@ -86,6 +87,7 @@ describe("/temples page — SSR 境界", () => {
 
     await expect(
       Page({
+        params: Promise.resolve({ locale: "ja" }),
         searchParams: Promise.resolve({ page: "9", area: ["1", "2"] }),
       }),
     ).rejects.toThrow(/NEXT_REDIRECT/);
@@ -106,7 +108,7 @@ describe("/temples page — SSR 境界", () => {
     });
     const { default: Page } = await import("@/app/[locale]/temples/page");
 
-    await Page({ searchParams: Promise.resolve({ area: "" }) });
+    await Page({ params: Promise.resolve({ locale: "ja" }), searchParams: Promise.resolve({ area: "" }) });
 
     expect(getTemplesMock).toHaveBeenCalledWith({
       page: 1,

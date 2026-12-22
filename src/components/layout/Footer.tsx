@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 const FOOTER_LINKS = [
   { href: "/terms", label: "利用規約" },
