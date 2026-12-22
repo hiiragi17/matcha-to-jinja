@@ -4,8 +4,13 @@ import Navigation, { NAV_LINKS } from "@/components/layout/Navigation";
 
 let currentPathname = "/";
 
-vi.mock("next/navigation", () => ({
+vi.mock("@/i18n/navigation", () => ({
   usePathname: () => currentPathname,
+  Link: ({ href, children, ...rest }: React.ComponentProps<"a">) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
 }));
 
 beforeEach(() => {

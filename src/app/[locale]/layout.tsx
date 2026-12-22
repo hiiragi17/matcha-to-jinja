@@ -22,5 +22,11 @@ export default async function LocaleLayout({
   // 静的レンダリング（トップ・利用規約など）を保つため、ロケールを明示する
   setRequestLocale(locale);
 
-  return <SiteDocument locale={locale}>{children}</SiteDocument>;
+  const messages = (await import(`@/messages/${locale}.json`)).default;
+
+  return (
+    <SiteDocument locale={locale} messages={messages}>
+      {children}
+    </SiteDocument>
+  );
 }

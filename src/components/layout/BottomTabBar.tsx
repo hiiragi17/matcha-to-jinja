@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useSession } from "next-auth/react";
 import { HiHeart, HiHome, HiMapPin } from "react-icons/hi2";
 import { ChawanIcon, ToriiIcon } from "@/components/brand/icons";

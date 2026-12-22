@@ -33,16 +33,16 @@ const notoSansJP = Noto_Sans_JP({
 // <html> から Header / Footer までのサイト共通の枠。
 // [locale]/layout.tsx と、どのルートにも一致しない URL 用の app/not-found.tsx の両方で使う。
 //
-// messages を渡すと、リクエストヘッダーを読まずに（= 静的レンダリングを妨げずに）
-// そのロケール・メッセージで描画する。ルートの not-found.tsx は全ルートに付随して
-// 配信されるため、そこでヘッダーを読むと全ページが動的レンダリングになってしまう。
+// locale / messages は呼び出し側が明示する。NextIntlClientProvider に任せると、
+// クライアント側（Link・usePathname）のロケールが URL と食い違い /en/ でも ja になる。
+// 明示すればリクエストヘッダーも読まないので、静的レンダリングも妨げない。
 export default function SiteDocument({
   locale,
   messages,
   children,
 }: {
   locale: Locale;
-  messages?: Messages;
+  messages: Messages;
   children: ReactNode;
 }) {
   return (
@@ -52,7 +52,7 @@ export default function SiteDocument({
       className={`${shipporiMincho.variable} ${notoSerifJP.variable} ${notoSansJP.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-washi font-serif-jp text-ink">
-        <NextIntlClientProvider {...(messages ? { locale, messages } : {})}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <AuthProvider>
             <Header />
             <main className="flex-1">{children}</main>

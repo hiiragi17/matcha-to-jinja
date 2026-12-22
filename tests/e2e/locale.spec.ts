@@ -18,6 +18,18 @@ test.describe("ロケールのルーティング", () => {
     await expect(page).toHaveURL(/\/en\/greenteas$/);
   });
 
+  test("/en/ 配下でもナビの現在ページ表示が効き、リンクは /en 付きになる", async ({
+    page,
+  }) => {
+    await page.goto("/en/greenteas");
+    // デスクトップのナビとボトムタブの両方に付く（どちらかが非表示でも DOM には存在する）
+    const current = page.locator("a[aria-current='page']");
+    await expect(current.first()).toHaveAttribute("href", "/en/greenteas");
+    for (const link of await current.all()) {
+      await expect(link).toHaveAttribute("href", "/en/greenteas");
+    }
+  });
+
   test("Accept-Language が英語でも、自動では /en に飛ばさない", async ({
     browser,
   }) => {
