@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { HiHeart } from "react-icons/hi2";
 import { hasImage } from "@/lib/utils/image";
 import { ChawanIcon } from "@/components/brand/icons";

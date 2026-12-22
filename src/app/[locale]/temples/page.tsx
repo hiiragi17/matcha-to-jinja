@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { localizePath } from "@/i18n/localize-path";
 import Hairline from "@/components/brand/Hairline";
 import Pagination from "@/components/common/Pagination";
 import TempleList from "@/components/temple/TempleList";
@@ -36,8 +37,10 @@ function buildPreservedQuery(params: SearchParams): string {
 }
 
 export default async function TemplesPage({
+  params: routeParams,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
@@ -63,7 +66,8 @@ export default async function TemplesPage({
     const params = new URLSearchParams(preservedQuery);
     if (meta.total_pages > 1) params.set("page", String(meta.total_pages));
     const query = params.toString();
-    redirect(query ? `/temples?${query}` : "/temples");
+    const { locale } = await routeParams;
+    redirect(localizePath(query ? `/temples?${query}` : "/temples", locale));
   }
 
   const selectedAreas = areas.filter((a) => areaIds.includes(a.id));

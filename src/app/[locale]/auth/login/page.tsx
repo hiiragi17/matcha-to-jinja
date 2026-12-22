@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { FcGoogle } from "react-icons/fc";
 import { SiLine } from "react-icons/si";
 import Hairline from "@/components/brand/Hairline";
 import MockLoginForm from "@/components/auth/MockLoginForm";
 import { AVAILABLE_PROVIDERS, auth, signIn } from "@/lib/auth";
+import { localizePath } from "@/i18n/localize-path";
 import { safeCallbackUrl } from "@/lib/utils/safeCallbackUrl";
 
 export const metadata: Metadata = {
@@ -13,14 +14,23 @@ export const metadata: Metadata = {
 };
 
 type LoginPageProps = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ callbackUrl?: string | string[] }>;
 };
 
-export default async function LoginPage({ searchParams }: LoginPageProps) {
+export default async function LoginPage({
+  params,
+  searchParams,
+}: LoginPageProps) {
+  const { locale } = await params;
   const session = await auth();
   // 401 誘導元（LikeButton / CommentSection 等）が付けた callbackUrl を尊重し、
   // ログイン後に元のページへ戻す。検証して外部 URL への誘導は防ぐ。
-  const callbackUrl = safeCallbackUrl((await searchParams).callbackUrl);
+  // callbackUrl は接頭辞なしで渡ってくるため、表示中のロケールに合わせて付け直す。
+  const callbackUrl = localizePath(
+    safeCallbackUrl((await searchParams).callbackUrl),
+    locale,
+  );
   if (session?.user) {
     redirect(callbackUrl);
   }

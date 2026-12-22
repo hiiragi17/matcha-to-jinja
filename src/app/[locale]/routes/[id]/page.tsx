@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import RouteDetailView from "@/components/route/RouteDetailView";
 
 // コース名は認証必須（JWT）でクライアント取得のため、サーバー側では静的な

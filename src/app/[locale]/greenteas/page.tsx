@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { localizePath } from "@/i18n/localize-path";
 import Hairline from "@/components/brand/Hairline";
 import Pagination from "@/components/common/Pagination";
 import GreenteaList from "@/components/greentea/GreenteaList";
@@ -36,8 +37,10 @@ function buildPreservedQuery(params: SearchParams): string {
 }
 
 export default async function GreenteasPage({
+  params: routeParams,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
@@ -63,7 +66,8 @@ export default async function GreenteasPage({
     const params = new URLSearchParams(preservedQuery);
     if (meta.total_pages > 1) params.set("page", String(meta.total_pages));
     const query = params.toString();
-    redirect(query ? `/greenteas?${query}` : "/greenteas");
+    const { locale } = await routeParams;
+    redirect(localizePath(query ? `/greenteas?${query}` : "/greenteas", locale));
   }
 
   const selectedGenres = genres.filter((g) => genreIds.includes(g.id));

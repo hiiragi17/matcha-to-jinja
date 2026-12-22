@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { HiArrowLeft } from "react-icons/hi2";
 import Hairline from "@/components/brand/Hairline";
 import ProfileEditForm from "@/components/auth/ProfileEditForm";

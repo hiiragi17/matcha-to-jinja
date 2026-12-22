@@ -40,7 +40,7 @@ describe("/greenteas page — SSR 境界", () => {
     const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
     await expect(
-      Page({ searchParams: Promise.resolve({ page: "9" }) }),
+      Page({ params: Promise.resolve({ locale: "ja" }), searchParams: Promise.resolve({ page: "9" }) }),
     ).rejects.toThrow(/NEXT_REDIRECT/);
 
     expect(redirectMock).toHaveBeenCalledWith("/greenteas?page=5");
@@ -55,6 +55,7 @@ describe("/greenteas page — SSR 境界", () => {
 
     await expect(
       Page({
+        params: Promise.resolve({ locale: "ja" }),
         searchParams: Promise.resolve({ page: "10", q: "中村", genre: "3" }),
       }),
     ).rejects.toThrow(/NEXT_REDIRECT/);
@@ -76,6 +77,7 @@ describe("/greenteas page — SSR 境界", () => {
 
     await expect(
       Page({
+        params: Promise.resolve({ locale: "ja" }),
         searchParams: Promise.resolve({ page: "9", genre: ["1", "3"] }),
       }),
     ).rejects.toThrow(/NEXT_REDIRECT/);
@@ -96,7 +98,7 @@ describe("/greenteas page — SSR 境界", () => {
     });
     const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
-    await Page({ searchParams: Promise.resolve({ genre: "" }) });
+    await Page({ params: Promise.resolve({ locale: "ja" }), searchParams: Promise.resolve({ genre: "" }) });
 
     expect(getGreenteasMock).toHaveBeenCalledWith({
       page: 1,
@@ -111,7 +113,7 @@ describe("/greenteas page — SSR 境界", () => {
     });
     const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
-    await Page({ searchParams: Promise.resolve({ page: "2" }) });
+    await Page({ params: Promise.resolve({ locale: "ja" }), searchParams: Promise.resolve({ page: "2" }) });
     expect(redirectMock).not.toHaveBeenCalled();
   });
 
@@ -122,7 +124,7 @@ describe("/greenteas page — SSR 境界", () => {
     });
     const { default: Page } = await import("@/app/[locale]/greenteas/page");
 
-    await Page({ searchParams: Promise.resolve({ page: "5" }) });
+    await Page({ params: Promise.resolve({ locale: "ja" }), searchParams: Promise.resolve({ page: "5" }) });
     expect(redirectMock).not.toHaveBeenCalled();
   });
 });

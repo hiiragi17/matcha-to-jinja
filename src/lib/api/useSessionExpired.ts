@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { signOut } from "next-auth/react";
 import { useCallback } from "react";
 

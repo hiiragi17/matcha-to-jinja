@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useSession } from "next-auth/react";
 import Hairline from "@/components/brand/Hairline";
 import Loader from "@/components/common/Loader";
