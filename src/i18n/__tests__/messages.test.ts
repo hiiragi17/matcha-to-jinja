@@ -3,7 +3,10 @@ import ja from "@/messages/ja.json";
 
 function keyPaths(value: unknown, prefix = ""): string[] {
   if (typeof value !== "object" || value === null) return [prefix];
-  return Object.entries(value).flatMap(([key, child]) =>
+  const entries = Object.entries(value);
+  // 空の名前空間も食い違いとして拾う（同名の文言とは区別する）。
+  if (entries.length === 0) return prefix ? [`${prefix}.{}`] : [];
+  return entries.flatMap(([key, child]) =>
     keyPaths(child, prefix ? `${prefix}.${key}` : key),
   );
 }

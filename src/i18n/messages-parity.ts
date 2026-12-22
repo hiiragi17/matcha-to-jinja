@@ -4,7 +4,9 @@ import type ja from "@/messages/ja.json";
 type Paths<T, Prefix extends string = ""> = {
   [K in keyof T & string]: T[K] extends string
     ? `${Prefix}${K}`
-    : Paths<T[K], `${Prefix}${K}.`>;
+    : keyof T[K] extends never
+      ? `${Prefix}${K}.{}` // 空の名前空間（同名の文言とは区別する）
+      : Paths<T[K], `${Prefix}${K}.`>;
 }[keyof T & string];
 
 type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
