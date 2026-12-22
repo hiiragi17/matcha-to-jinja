@@ -17,3 +17,18 @@ describe("localizePath", () => {
     expect(localizePath(path, locale)).toBe(expected);
   });
 });
+
+describe("localizePath は外部サイトに向くパスを作らない", () => {
+  it.each([
+    "/en//example.org",
+    "/en/\\example.org",
+    "/ja//example.org",
+    "/en/\t/example.org",
+    "//example.org",
+  ])("%j", (path) => {
+    for (const locale of ["ja", "en"]) {
+      const result = localizePath(path, locale);
+      expect(new URL(result, "https://site.invalid").host).toBe("site.invalid");
+    }
+  });
+});
