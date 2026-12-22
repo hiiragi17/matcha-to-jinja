@@ -38,7 +38,7 @@ beforeEach(() => {
 describe("/temples/[id] page — SSR 境界", () => {
   it("getTemple が ApiError(404) を投げると notFound() が呼ばれる", async () => {
     getTempleMock.mockRejectedValueOnce(new ApiError(404, null));
-    const { default: Page } = await import("@/app/temples/[id]/page");
+    const { default: Page } = await import("@/app/[locale]/temples/[id]/page");
 
     await expect(
       Page({ params: Promise.resolve({ id: "999" }) }),
@@ -49,7 +49,7 @@ describe("/temples/[id] page — SSR 境界", () => {
 
   it("404 以外のエラーは notFound を呼ばずに伝播する", async () => {
     getTempleMock.mockRejectedValueOnce(new ApiError(500, null));
-    const { default: Page } = await import("@/app/temples/[id]/page");
+    const { default: Page } = await import("@/app/[locale]/temples/[id]/page");
 
     await expect(
       Page({ params: Promise.resolve({ id: "1" }) }),

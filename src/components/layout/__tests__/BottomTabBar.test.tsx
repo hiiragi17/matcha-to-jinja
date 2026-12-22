@@ -5,8 +5,13 @@ import BottomTabBar from "@/components/layout/BottomTabBar";
 const useSessionMock = vi.fn();
 let currentPathname = "/";
 
-vi.mock("next/navigation", () => ({
+vi.mock("@/i18n/navigation", () => ({
   usePathname: () => currentPathname,
+  Link: ({ href, children, ...rest }: React.ComponentProps<"a">) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
 }));
 
 vi.mock("next-auth/react", () => ({
