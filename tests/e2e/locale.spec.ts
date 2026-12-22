@@ -22,11 +22,33 @@ test.describe("ロケールのルーティング", () => {
     page,
   }) => {
     await page.goto("/en/greenteas");
-    // デスクトップのナビとボトムタブの両方に付く（どちらかが非表示でも DOM には存在する）
-    const current = page.locator("a[aria-current='page']");
-    await expect(current.first()).toHaveAttribute("href", "/en/greenteas");
-    for (const link of await current.all()) {
-      await expect(link).toHaveAttribute("href", "/en/greenteas");
+    // デスクトップのナビとボトムタブを別々に見る（画面幅で片方は非表示でも DOM には存在する）
+    const regions = [
+      {
+        nav: page.locator("header > nav"),
+        hrefs: ["/en", "/en/greenteas", "/en/temples", "/en/nearby"],
+      },
+      {
+        nav: page.locator("nav[aria-label='モバイルナビゲーション']"),
+        hrefs: [
+          "/en",
+          "/en/greenteas",
+          "/en/temples",
+          "/en/nearby",
+          "/en/auth/login",
+        ],
+      },
+    ];
+    for (const { nav, hrefs } of regions) {
+      const current = nav.locator("a[aria-current='page']");
+      await expect(current).toHaveCount(1);
+      await expect(current).toHaveAttribute("href", "/en/greenteas");
+
+      const links = nav.locator("a");
+      await expect(links).toHaveCount(hrefs.length);
+      for (const [index, href] of hrefs.entries()) {
+        await expect(links.nth(index)).toHaveAttribute("href", href);
+      }
     }
   });
 
