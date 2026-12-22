@@ -13,6 +13,8 @@ describe("localizePath", () => {
     ["/en", "ja", "/"],
     ["/english", "en", "/en/english"],
     ["/mypage", "fr", "/mypage"],
+    ["/greenteas?q=a\\b", "en", "/en/greenteas?q=a\\b"],
+    ["/en/mypage#a\\b", "ja", "/mypage#a\\b"],
   ])("%s (%s) → %s", (path, locale, expected) => {
     expect(localizePath(path, locale)).toBe(expected);
   });
