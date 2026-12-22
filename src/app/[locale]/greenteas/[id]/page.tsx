@@ -17,14 +17,15 @@ import { buildSpotMetadata } from "@/lib/utils/metadata";
 import { isSafeExternalUrl } from "@/lib/utils/safeExternalUrl";
 import type { GreenteaDetail } from "@/types";
 
-type RouteParams = { id: string };
+type RouteParams = { locale: string; id: string };
 
 async function fetchGreentea(
   id: string,
+  locale: string,
   authToken?: string,
 ): Promise<GreenteaDetail> {
   try {
-    const { greentea } = await getGreentea(id, authToken);
+    const { greentea } = await getGreentea(id, authToken, locale);
     return greentea;
   } catch (e) {
     if (e instanceof ApiError && e.status === 404) notFound();
@@ -36,9 +37,9 @@ export async function generateMetadata(
   { params }: { params: Promise<RouteParams> },
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  const { id } = await params;
+  const { id, locale } = await params;
   try {
-    const { greentea } = await getGreentea(id);
+    const { greentea } = await getGreentea(id, undefined, locale);
     return await buildSpotMetadata(greentea.name, greentea.description, parent);
   } catch {
     return { title: "抹茶店の詳細" };
@@ -61,9 +62,9 @@ export default async function GreenteaDetailPage({
 }: {
   params: Promise<RouteParams>;
 }) {
-  const { id } = await params;
+  const { id, locale } = await params;
   const session = await auth();
-  const greentea = await fetchGreentea(id, session?.railsJwt);
+  const greentea = await fetchGreentea(id, locale, session?.railsJwt);
 
   return (
     <article className="mx-auto w-full max-w-5xl px-6 py-12 md:px-12">

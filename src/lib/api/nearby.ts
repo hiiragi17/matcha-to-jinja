@@ -1,5 +1,5 @@
 import type { NearbyResponse } from "@/types";
-import { apiClient, buildQuery } from "./client";
+import { apiClient, buildQuery, withLocale } from "./client";
 
 export type NearbySearchParams = {
   lat: number;
@@ -9,6 +9,9 @@ export type NearbySearchParams = {
 
 export function getNearby(
   params: NearbySearchParams,
+  locale?: string,
 ): Promise<NearbyResponse> {
-  return apiClient<NearbyResponse>(`/nearby${buildQuery(params)}`);
+  return apiClient<NearbyResponse>(
+    withLocale(`/nearby${buildQuery(params)}`, locale),
+  );
 }
