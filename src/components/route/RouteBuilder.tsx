@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
@@ -58,6 +58,7 @@ function spotsUnchanged(a: SelectedSpot[], b: SelectedSpot[]): boolean {
 }
 
 export default function RouteBuilder({ mode, initial }: RouteBuilderProps) {
+  const t = useTranslations("Routes");
   const router = useRouter();
   const authToken = useAuthToken();
   const callbackUrl =
@@ -106,8 +107,14 @@ export default function RouteBuilder({ mode, initial }: RouteBuilderProps) {
       })),
     });
     if (!parsed.success) {
+      // スキーマの文言は ja のため、項目に応じて表示中のロケールの文言を出す
+      const field = parsed.error.issues[0]?.path[0];
       setSubmitError(
-        parsed.error.issues[0]?.message ?? "入力内容を確認してください。",
+        field === "name"
+          ? t("nameRequired")
+          : field === "spots"
+            ? t("spotsRequired")
+            : t("invalid"),
       );
       return;
     }
@@ -139,9 +146,9 @@ export default function RouteBuilder({ mode, initial }: RouteBuilderProps) {
         return;
       }
       if (isValidationError(err)) {
-        setSubmitError(getApiErrorMessage(err, "入力内容を確認してください。"));
+        setSubmitError(getApiErrorMessage(err, t("invalid")));
       } else {
-        setSubmitError("保存に失敗しました。時間を置いてお試しください。");
+        setSubmitError(t("saveFailed"));
       }
       setSubmitting(false);
     }
@@ -155,14 +162,14 @@ export default function RouteBuilder({ mode, initial }: RouteBuilderProps) {
             htmlFor="route-name"
             className="font-sans-jp text-[11px] tracking-[0.2em] text-olive"
           >
-            コース名 / NAME *
+            {t("nameLabel")}
           </label>
           <input
             id="route-name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="祇園抹茶巡り"
+            placeholder={t("namePlaceholder")}
             className="h-10 border border-line bg-washi px-3 font-serif-jp text-sm text-ink placeholder:text-muted/60 focus:border-olive focus:outline-none"
           />
         </div>
@@ -171,14 +178,14 @@ export default function RouteBuilder({ mode, initial }: RouteBuilderProps) {
             htmlFor="route-description"
             className="font-sans-jp text-[11px] tracking-[0.2em] text-olive"
           >
-            説明 / DESCRIPTION
+            {t("descriptionLabel")}
           </label>
           <textarea
             id="route-description"
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="神社とお茶屋さんを巡る半日コース"
+            placeholder={t("descriptionPlaceholder")}
             className="resize-y border border-line bg-washi px-3 py-2 font-serif-jp text-sm leading-[1.9] text-ink placeholder:text-muted/60 focus:border-olive focus:outline-none"
           />
         </div>
@@ -207,10 +214,10 @@ export default function RouteBuilder({ mode, initial }: RouteBuilderProps) {
           className="border border-olive bg-olive px-6 py-2 font-mincho text-[13px] tracking-[0.15em] text-paper transition-colors hover:bg-olive-dark disabled:opacity-60"
         >
           {submitting
-            ? "保存中…"
+            ? t("saving")
             : mode === "create"
-              ? "コースを作成"
-              : "変更を保存"}
+              ? t("create")
+              : t("save")}
         </button>
         <button
           type="button"
@@ -218,7 +225,7 @@ export default function RouteBuilder({ mode, initial }: RouteBuilderProps) {
           disabled={submitting}
           className="border border-line bg-paper px-5 py-2 font-mincho text-[13px] tracking-[0.15em] text-ink transition-colors hover:bg-washi disabled:opacity-60"
         >
-          キャンセル
+          {t("cancel")}
         </button>
       </div>
     </form>
@@ -234,17 +241,18 @@ function SelectedSpots({
   onMove: (index: number, dir: -1 | 1) => void;
   onRemove: (index: number) => void;
 }) {
+  const t = useTranslations("Routes");
   return (
     <section className="flex flex-col gap-3">
       <h2 className="font-mincho text-base tracking-[0.15em] text-ink">
-        コースのスポット
+        {t("selected")}
         <span className="ml-3 font-sans-jp text-xs tracking-[0.1em] text-muted">
-          {selected.length} 件
+          {t("count", { count: selected.length })}
         </span>
       </h2>
       {selected.length === 0 ? (
         <p className="border border-dashed border-line bg-paper px-5 py-6 text-center font-serif-jp text-sm text-muted">
-          下の候補から抹茶店・神社仏閣を追加してください。追加した順にコースになります。
+          {t("selectedEmpty")}
         </p>
       ) : (
         <ol className="flex flex-col gap-3">
@@ -270,21 +278,21 @@ function SelectedSpots({
                 </div>
                 <div className="flex items-center gap-2">
                   <IconButton
-                    label="上へ移動"
+                    label={t("moveUp")}
                     disabled={index === 0}
                     onClick={() => onMove(index, -1)}
                   >
                     ↑
                   </IconButton>
                   <IconButton
-                    label="下へ移動"
+                    label={t("moveDown")}
                     disabled={isLast}
                     onClick={() => onMove(index, 1)}
                   >
                     ↓
                   </IconButton>
                   <IconButton
-                    label="削除"
+                    label={t("delete")}
                     onClick={() => onRemove(index)}
                     tone="danger"
                   >
@@ -348,6 +356,7 @@ function SpotPicker({
   // 実 API 連携時にキー入力ごとのリクエストを抑えるため、SWR キーに渡す
   // 検索語をデバウンスする（入力自体は即時反映しつつ、フェッチだけ遅らせる）。
   const locale = useLocale();
+  const t = useTranslations("Routes");
   const [debouncedSearch, setDebouncedSearch] = useState(search);
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 250);
@@ -382,33 +391,33 @@ function SpotPicker({
   return (
     <section className="flex flex-col gap-3 border border-line-soft bg-washi-bg px-4 py-4">
       <h2 className="font-mincho text-base tracking-[0.15em] text-ink">
-        スポットを追加
+        {t("addSpot")}
       </h2>
       <div className="flex gap-2">
         <TabButton active={tab === "greentea"} onClick={() => onTab("greentea")}>
-          抹茶スイーツ
+          {t("greenteaTab")}
         </TabButton>
         <TabButton active={tab === "temple"} onClick={() => onTab("temple")}>
-          神社仏閣
+          {t("templeTab")}
         </TabButton>
       </div>
       <input
         type="search"
         value={search}
         onChange={(e) => onSearch(e.target.value)}
-        placeholder="名前で絞り込み"
-        aria-label="スポットを名前で絞り込み"
+        placeholder={t("filterPlaceholder")}
+        aria-label={t("filterLabel")}
         className="h-10 border border-line bg-paper px-3 font-serif-jp text-sm text-ink placeholder:text-muted/60 focus:border-olive focus:outline-none"
       />
       {error ? (
         <p role="alert" className="font-sans-jp text-xs text-bengara">
-          候補の取得に失敗しました。時間を置いてお試しください。
+          {t("candidatesFailed")}
         </p>
       ) : isLoading ? (
         <Loader />
       ) : items.length === 0 ? (
         <p className="font-serif-jp text-sm text-muted">
-          該当するスポットがありません。
+          {t("candidatesEmpty")}
         </p>
       ) : (
         <ul className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
