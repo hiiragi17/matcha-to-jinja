@@ -30,3 +30,11 @@ test("/en の 404 は英語になる", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "We could not find that page" }),
   ).toBeVisible();
 });
+
+test("/en の存在しない URL も英語の 404 になる", async ({ page }) => {
+  const response = await page.goto("/en/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "We could not find that page" }),
+  ).toBeVisible();
+});
