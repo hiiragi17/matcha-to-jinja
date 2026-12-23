@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDistance, formatWalkingMinutes } from "../format";
+import { formatDistance, walkingMinutes } from "../format";
 
 describe("formatDistance", () => {
   it("1000m 未満は m 表記", () => {
@@ -15,15 +15,15 @@ describe("formatDistance", () => {
   });
 });
 
-describe("formatWalkingMinutes", () => {
+describe("walkingMinutes", () => {
   it("80m/分で分数に換算し、端数は切り上げる", () => {
-    expect(formatWalkingMinutes(435)).toBe("徒歩6分");
-    expect(formatWalkingMinutes(80)).toBe("徒歩1分");
-    expect(formatWalkingMinutes(160)).toBe("徒歩2分");
+    expect(walkingMinutes(435)).toBe(6);
+    expect(walkingMinutes(80)).toBe(1);
+    expect(walkingMinutes(160)).toBe(2);
   });
 
   it("極端に近い距離でも最低1分と表示する", () => {
-    expect(formatWalkingMinutes(0)).toBe("徒歩1分");
-    expect(formatWalkingMinutes(10)).toBe("徒歩1分");
+    expect(walkingMinutes(0)).toBe(1);
+    expect(walkingMinutes(10)).toBe(1);
   });
 });

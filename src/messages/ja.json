@@ -35,5 +35,106 @@
     "greenteas": "抹茶スイーツを探す",
     "temples": "神社仏閣を探す",
     "nearby": "現在地から両方を探す"
+  },
+  "Spot": {
+    "address": "住所",
+    "access": "アクセス",
+    "holiday": "定休日",
+    "businessHours": "営業時間",
+    "visitingHours": "参拝時間",
+    "phone": "電話番号"
+  },
+  "SpotList": {
+    "total": "全 <b>{count}</b> 件",
+    "page": "( {current} / {total} ページ )",
+    "none": "該当なし",
+    "keyword": "キーワード: 「{q}」",
+    "genre": "ジャンル: {names}",
+    "area": "エリア: {names}",
+    "separator": "、",
+    "emptyGreenteas": "該当する抹茶店が見つかりませんでした。",
+    "emptyTemples": "該当する神社仏閣が見つかりませんでした。",
+    "emptyHint": "検索条件を変えてもう一度お試しください。"
+  },
+  "SearchForm": {
+    "keyword": "キーワード / KEYWORD",
+    "placeholder": "キーワードで検索",
+    "genre": "ジャンル / GENRE（複数選択可）",
+    "area": "エリア / AREA（複数選択可）",
+    "submit": "検索",
+    "clear": "クリア"
+  },
+  "Pagination": {
+    "label": "ページネーション",
+    "prev": "‹ 前へ",
+    "next": "次へ ›"
+  },
+  "Share": {
+    "text": "抹茶と神社で見つけた素敵なスポット『{title}』をシェアします{emoji}",
+    "x": "X（Twitter）でシェア",
+    "line": "LINEでシェア"
+  },
+  "Loader": {
+    "loading": "読み込み中…"
+  },
+  "Greenteas": {
+    "metaTitle": "抹茶店",
+    "metaDescription": "京都の抹茶スイーツ店を一覧で探せます。店名・ジャンルで絞り込み可能。",
+    "eyebrow": "抹茶スイーツ / MATCHA SWEETS",
+    "title": "抹茶店をさがす",
+    "lead": "京都の抹茶スイーツが楽しめるお店を一覧でご紹介します。",
+    "detailMetaTitle": "抹茶店の詳細",
+    "back": "抹茶店一覧へ",
+    "closed": "閉店",
+    "info": "店舗情報",
+    "nearby": "近くの神社仏閣",
+    "nearbyEmpty": "近隣 1.5km 以内に登録された神社仏閣はありません。",
+    "reviews": "口コミ"
+  },
+  "Temples": {
+    "metaTitle": "神社",
+    "metaDescription": "京都の神社仏閣を一覧で探せます。名称・エリアで絞り込み可能。",
+    "eyebrow": "神社仏閣 / SHRINES & TEMPLES",
+    "title": "神社仏閣をさがす",
+    "lead": "京都の神社・お寺を一覧でご紹介します。",
+    "detailMetaTitle": "神社の詳細",
+    "back": "神社仏閣一覧へ",
+    "info": "基本情報",
+    "nearby": "近くの抹茶店",
+    "nearbyEmpty": "近隣 1.5km 以内に登録された抹茶店はありません。",
+    "reviews": "口コミ"
+  },
+  "Nearby": {
+    "metaTitle": "現在地から探す",
+    "metaDescription": "現在地から徒歩圏内の抹茶スイーツ店と神社仏閣を地図で探せます。半径を切り替えて、近くのお茶と神社をひと目に。",
+    "title": "現在地から探す",
+    "lead": "ブラウザの位置情報を使って、いまいる場所のまわりの抹茶店と神社仏閣を地図に並べます。鳥居マークが神社、茶碗マークが抹茶店です。",
+    "unsupported": "お使いのブラウザは位置情報に対応していません。",
+    "unavailable": "現在地を取得できませんでした。時間をおいて再度お試しください。",
+    "fetchFailed": "近隣スポットの取得に失敗しました。",
+    "fetchFailedStatus": "近隣スポットの取得に失敗しました（{status}）。",
+    "noApiKey": "Google Maps の API キーが設定されていません。NEXT_PUBLIC_GOOGLE_MAPS_API_KEY を .env.local に設定してください。",
+    "mapNeedsKey": "地図の表示には Google Maps の API キー設定が必要です。",
+    "radius": "検索半径",
+    "kyotoCenter": "京都市中心部",
+    "current": "現在地",
+    "greentea": "抹茶店",
+    "temple": "神社仏閣",
+    "fromKyotoCenter": "京都市中心部から {distance}",
+    "fromCurrent": "現在地から {distance}",
+    "detailArrow": "詳細を見る →",
+    "detail": "詳細",
+    "requesting": "現在地を取得中…",
+    "retry": "もう一度試す",
+    "denied": "位置情報の利用が拒否されました。ブラウザの設定で位置情報を許可してから再度お試しください。京都市中心部のスポットを表示しています。",
+    "outside": "現在地が京都府の外のようです。掲載スポットは京都のみのため、京都市中心部のまわりを表示しています。",
+    "searching": "近隣スポットを検索中…",
+    "noSpots": "指定した範囲には登録されたスポットがありません。半径を広げてお試しください。",
+    "distanceNote": "※ 距離は京都市中心部からの目安です（現在地が京都府外のため）。",
+    "count": "{count} 件",
+    "noneInColumn": "該当するスポットはありません。",
+    "showOnMap": "{name} を地図で表示",
+    "walk": "徒歩{minutes}分",
+    "walkNote": "※徒歩分数は直線距離による概算です。実際の道のりとは異なる場合があります。"
   }
 }

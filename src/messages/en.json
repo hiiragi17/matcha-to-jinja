@@ -35,5 +35,106 @@
     "greenteas": "Find matcha sweets",
     "temples": "Find shrines and temples",
     "nearby": "Find both near you"
+  },
+  "Spot": {
+    "address": "Address",
+    "access": "Access",
+    "holiday": "Closed on",
+    "businessHours": "Hours",
+    "visitingHours": "Visiting hours",
+    "phone": "Phone"
+  },
+  "SpotList": {
+    "total": "<b>{count}</b> {count, plural, one {result} other {results}}",
+    "page": "( page {current} of {total} )",
+    "none": "No results",
+    "keyword": "Keyword: “{q}”",
+    "genre": "Genre: {names}",
+    "area": "Area: {names}",
+    "separator": ", ",
+    "emptyGreenteas": "No matcha shops matched your search.",
+    "emptyTemples": "No shrines or temples matched your search.",
+    "emptyHint": "Try changing your search conditions."
+  },
+  "SearchForm": {
+    "keyword": "KEYWORD",
+    "placeholder": "Search by keyword",
+    "genre": "GENRE (select any)",
+    "area": "AREA (select any)",
+    "submit": "Search",
+    "clear": "Clear"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "prev": "‹ Previous",
+    "next": "Next ›"
+  },
+  "Share": {
+    "text": "I found a lovely spot on Matcha to Jinja: “{title}” {emoji}",
+    "x": "Share on X (Twitter)",
+    "line": "Share on LINE"
+  },
+  "Loader": {
+    "loading": "Loading…"
+  },
+  "Greenteas": {
+    "metaTitle": "Matcha shops",
+    "metaDescription": "Browse matcha sweet shops in Kyoto. Filter by name or genre.",
+    "eyebrow": "MATCHA SWEETS",
+    "title": "Find matcha shops",
+    "lead": "Shops in Kyoto where you can enjoy matcha sweets.",
+    "detailMetaTitle": "Matcha shop",
+    "back": "Back to matcha shops",
+    "closed": "Permanently closed",
+    "info": "Shop information",
+    "nearby": "Nearby shrines and temples",
+    "nearbyEmpty": "There are no listed shrines or temples within 1.5 km.",
+    "reviews": "Reviews"
+  },
+  "Temples": {
+    "metaTitle": "Shrines and temples",
+    "metaDescription": "Browse shrines and temples in Kyoto. Filter by name or area.",
+    "eyebrow": "SHRINES & TEMPLES",
+    "title": "Find shrines and temples",
+    "lead": "Shrines and temples in Kyoto.",
+    "detailMetaTitle": "Shrine or temple",
+    "back": "Back to shrines and temples",
+    "info": "Basic information",
+    "nearby": "Nearby matcha shops",
+    "nearbyEmpty": "There are no listed matcha shops within 1.5 km.",
+    "reviews": "Reviews"
+  },
+  "Nearby": {
+    "metaTitle": "Find nearby",
+    "metaDescription": "Find matcha sweet shops, shrines and temples within walking distance on a map.",
+    "title": "Find spots near you",
+    "lead": "Using your browser's location, we show matcha shops, shrines and temples around you on a map. The torii mark is a shrine or temple, and the tea bowl mark is a matcha shop.",
+    "unsupported": "Your browser does not support location services.",
+    "unavailable": "We could not get your location. Please try again later.",
+    "fetchFailed": "Could not load nearby spots.",
+    "fetchFailedStatus": "Could not load nearby spots ({status}).",
+    "noApiKey": "The Google Maps API key is not set. Set NEXT_PUBLIC_GOOGLE_MAPS_API_KEY in .env.local.",
+    "mapNeedsKey": "A Google Maps API key is required to show the map.",
+    "radius": "Search radius",
+    "kyotoCenter": "Central Kyoto",
+    "current": "Your location",
+    "greentea": "Matcha shop",
+    "temple": "Shrine / temple",
+    "fromKyotoCenter": "{distance} from central Kyoto",
+    "fromCurrent": "{distance} from you",
+    "detailArrow": "View details →",
+    "detail": "Details",
+    "requesting": "Getting your location…",
+    "retry": "Try again",
+    "denied": "Location access was denied. Allow it in your browser settings and try again. Showing spots in central Kyoto.",
+    "outside": "You seem to be outside Kyoto. All listed spots are in Kyoto, so we are showing the area around central Kyoto.",
+    "searching": "Searching for nearby spots…",
+    "noSpots": "There are no listed spots in this range. Try a larger radius.",
+    "distanceNote": "* Distances are measured from central Kyoto because you are outside Kyoto.",
+    "count": "{count}",
+    "noneInColumn": "No spots found.",
+    "showOnMap": "Show {name} on the map",
+    "walk": "{minutes} min walk",
+    "walkNote": "* Walking times are estimates based on straight-line distance and may differ from the actual route."
   }
 }

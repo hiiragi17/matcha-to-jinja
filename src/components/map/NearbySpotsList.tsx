@@ -1,6 +1,9 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ChawanIcon, ToriiIcon } from "../brand/icons";
-import { formatWalkingMinutes } from "@/lib/utils/format";
+import { walkingMinutes } from "@/lib/utils/format";
 import type { NearbySpot } from "@/types";
 
 type SpotKind = "greentea" | "temple";
@@ -19,6 +22,7 @@ const KIND_CONFIG = {
 // 地図の下に添える周辺スポット一覧。地図のマーカーは枠外だと気づきにくいため、
 // クリック不要で距離とリンクを確認できるようテキスト一覧としても表示する。
 export default function NearbySpotsList({ spots, kind }: NearbySpotsListProps) {
+  const t = useTranslations("Nearby");
   if (spots.length === 0) return null;
 
   const { href, Icon, color } = KIND_CONFIG[kind];
@@ -37,7 +41,7 @@ export default function NearbySpotsList({ spots, kind }: NearbySpotsListProps) {
                 {spot.name}
               </span>
               <span className="font-sans-jp text-xs tracking-[0.1em] text-muted">
-                {formatWalkingMinutes(spot.distance_meters)}
+                {t("walk", { minutes: walkingMinutes(spot.distance_meters) })}
               </span>
               <span aria-hidden="true" className="font-mincho text-base text-muted">
                 →
@@ -47,7 +51,7 @@ export default function NearbySpotsList({ spots, kind }: NearbySpotsListProps) {
         ))}
       </ul>
       <p className="mt-2 font-sans-jp text-[11px] text-muted">
-        ※徒歩分数は直線距離による概算です。実際の道のりとは異なる場合があります。
+        {t("walkNote")}
       </p>
     </>
   );

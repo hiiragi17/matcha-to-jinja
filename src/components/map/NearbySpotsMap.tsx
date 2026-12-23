@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import {
@@ -66,6 +67,7 @@ export default function NearbySpotsMap({
   kind,
   emptyMessage,
 }: NearbySpotsMapProps) {
+  const t = useTranslations("Nearby");
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
   const [selected, setSelected] = useState<NearbySpot | null>(null);
   const { href, Icon, color } = KIND_CONFIG[kind];
@@ -73,7 +75,7 @@ export default function NearbySpotsMap({
   if (!apiKey) {
     return (
       <p className="border border-line-soft bg-paper px-5 py-6 text-center font-serif-jp text-sm text-muted">
-        地図の表示には Google Maps の API キー設定が必要です。
+        {t("mapNeedsKey")}
       </p>
     );
   }
@@ -138,7 +140,7 @@ export default function NearbySpotsMap({
                     href={`${href}/${selected.id}`}
                     className="font-sans-jp text-xs leading-snug tracking-[0.15em] text-olive underline underline-offset-4 hover:text-olive-dark"
                   >
-                    詳細を見る →
+                    {t("detailArrow")}
                   </Link>
                 </div>
               </InfoWindow>

@@ -1,4 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
 import { redirect } from "next/navigation";
 import { localizePath } from "@/i18n/localize-path";
 import Hairline from "@/components/brand/Hairline";
@@ -7,11 +9,15 @@ import GreenteaList from "@/components/greentea/GreenteaList";
 import GreenteaSearchForm from "@/components/greentea/GreenteaSearchForm";
 import { getGenres, getGreenteas } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "抹茶店",
-  description:
-    "京都の抹茶スイーツ店を一覧で探せます。店名・ジャンルで絞り込み可能。",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Greenteas" });
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
 
 type SearchParams = {
   q?: string;
@@ -59,6 +65,8 @@ export default async function GreenteasPage({
     getGenres(locale),
   ]);
 
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Greenteas" });
+  const tList = await getTranslations({ locale: locale as Locale, namespace: "SpotList" });
   const preservedQuery = buildPreservedQuery(sp);
 
   // 範囲外の page= が指定された場合は最終ページへ寄せる（モック実装でも空配列を防ぐ）。
@@ -76,14 +84,14 @@ export default async function GreenteasPage({
     <section className="mx-auto w-full max-w-6xl px-6 py-12 md:px-12">
       <header className="flex flex-col items-center text-center">
         <p className="font-sans-jp text-[10px] font-medium tracking-[0.4em] text-olive">
-          抹茶スイーツ / MATCHA SWEETS
+          {t("eyebrow")}
         </p>
         <h1 className="mt-3 font-mincho text-3xl font-semibold tracking-[0.08em] text-ink">
-          抹茶店をさがす
+          {t("title")}
         </h1>
         <Hairline width={40} className="mt-5" />
         <p className="mt-5 max-w-xl font-serif-jp text-sm leading-[2] text-muted">
-          京都の抹茶スイーツが楽しめるお店を一覧でご紹介します。
+          {t("lead")}
         </p>
       </header>
 
@@ -95,24 +103,31 @@ export default async function GreenteasPage({
         <p className="font-mincho text-sm text-ink">
           {meta.total_count > 0 ? (
             <>
-              全 <span className="font-semibold">{meta.total_count}</span> 件
+              {tList.rich("total", {
+                count: meta.total_count,
+                b: (chunks) => <span className="font-semibold">{chunks}</span>,
+              })}
               {meta.total_pages > 1 && (
                 <span className="ml-2 font-sans-jp text-xs text-muted">
-                  ( {meta.current_page} / {meta.total_pages} ページ )
+                  {tList("page", {
+                    current: meta.current_page,
+                    total: meta.total_pages,
+                  })}
                 </span>
               )}
             </>
           ) : (
-            "該当なし"
+            tList("none")
           )}
         </p>
         {(sp.q || selectedGenres.length > 0) && (
           <p className="font-sans-jp text-xs tracking-[0.1em] text-muted">
-            {sp.q && <>キーワード: 「{sp.q}」</>}
+            {sp.q && tList("keyword", { q: sp.q })}
             {sp.q && selectedGenres.length > 0 && " / "}
-            {selectedGenres.length > 0 && (
-              <>ジャンル: {selectedGenres.map((g) => g.name).join("、")}</>
-            )}
+            {selectedGenres.length > 0 &&
+              tList("genre", {
+                names: selectedGenres.map((v) => v.name).join(tList("separator")),
+              })}
           </p>
         )}
       </div>

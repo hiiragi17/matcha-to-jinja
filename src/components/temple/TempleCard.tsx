@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { HiHeart } from "react-icons/hi2";
 import { hasImage } from "@/lib/utils/image";
@@ -10,6 +13,7 @@ type TempleCardProps = {
 };
 
 export default function TempleCard({ temple }: TempleCardProps) {
+  const t = useTranslations("Spot");
   return (
     <Link
       href={`/temples/${temple.id}`}
@@ -40,17 +44,17 @@ export default function TempleCard({ temple }: TempleCardProps) {
         </h3>
         <dl className="flex flex-col gap-1 font-sans-jp text-xs leading-relaxed text-muted">
           <div className="flex gap-1.5">
-            <dt className="shrink-0 text-olive">住所</dt>
+            <dt className="shrink-0 text-olive">{t("address")}</dt>
             <dd className="line-clamp-1">{temple.address}</dd>
           </div>
           {temple.access && (
             <div className="flex gap-1.5">
-              <dt className="shrink-0 text-olive">アクセス</dt>
+              <dt className="shrink-0 text-olive">{t("access")}</dt>
               <dd className="line-clamp-1">{temple.access}</dd>
             </div>
           )}
           <div className="flex gap-1.5">
-            <dt className="shrink-0 text-olive">定休日</dt>
+            <dt className="shrink-0 text-olive">{t("holiday")}</dt>
             <dd className="line-clamp-1">{temple.holiday}</dd>
           </div>
         </dl>

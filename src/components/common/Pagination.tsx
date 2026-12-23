@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 type PaginationProps = {
@@ -25,6 +28,7 @@ export default function Pagination({
   totalPages,
   preservedQuery,
 }: PaginationProps) {
+  const t = useTranslations("Pagination");
   if (totalPages <= 1) return null;
 
   const hrefFor = (page: number) => {
@@ -48,16 +52,16 @@ export default function Pagination({
 
   return (
     <nav
-      aria-label="ページネーション"
+      aria-label={t("label")}
       className="flex flex-wrap items-center justify-center gap-1.5"
     >
       {hasPrev ? (
         <Link href={hrefFor(currentPage - 1)} className={baseLink} rel="prev">
-          ‹ 前へ
+          {t("prev")}
         </Link>
       ) : (
         <span className={disabledLink} aria-hidden="true">
-          ‹ 前へ
+          {t("prev")}
         </span>
       )}
 
@@ -97,11 +101,11 @@ export default function Pagination({
 
       {hasNext ? (
         <Link href={hrefFor(currentPage + 1)} className={baseLink} rel="next">
-          次へ ›
+          {t("next")}
         </Link>
       ) : (
         <span className={disabledLink} aria-hidden="true">
-          次へ ›
+          {t("next")}
         </span>
       )}
     </nav>
