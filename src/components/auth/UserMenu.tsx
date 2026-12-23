@@ -1,9 +1,11 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useRef } from "react";
 import { signOut } from "next-auth/react";
 import type { Session } from "next-auth";
+import { localizePath } from "@/i18n/localize-path";
 import { useCloseOnOutsideClick } from "@/lib/utils/useCloseOnOutsideClick";
 
 type UserMenuProps = {
@@ -11,7 +13,9 @@ type UserMenuProps = {
 };
 
 export default function UserMenu({ user }: UserMenuProps) {
-  const displayName = user.name ?? "ゲスト";
+  const t = useTranslations("UserMenu");
+  const displayName = user.name ?? t("guest");
+  const locale = useLocale();
   const detailsRef = useRef<HTMLDetailsElement>(null);
 
   // <details> はページ遷移してもブラウザネイティブの開閉状態を保持したままになるため、
@@ -27,7 +31,7 @@ export default function UserMenu({ user }: UserMenuProps) {
     <details ref={detailsRef} className="dropdown dropdown-end">
       <summary
         className="flex cursor-pointer list-none items-center gap-2 border border-line px-3 py-1.5 font-mincho text-[13px] text-ink transition-colors hover:bg-olive hover:text-paper"
-        aria-label="ユーザーメニューを開く"
+        aria-label={t("open")}
       >
         <span aria-hidden="true">◎</span>
         <span className="hidden max-w-[8rem] truncate lg:inline">{displayName}</span>
@@ -38,16 +42,16 @@ export default function UserMenu({ user }: UserMenuProps) {
       >
         <li>
           <Link href="/mypage" className="rounded-none">
-            マイページ
+            {t("mypage")}
           </Link>
         </li>
         <li className="border-t border-line">
           <button
             type="button"
             className="rounded-none text-left text-muted hover:text-ink"
-            onClick={() => signOut({ redirectTo: "/" })}
+            onClick={() => signOut({ redirectTo: localizePath("/", locale) })}
           >
-            ログアウト
+            {t("logout")}
           </button>
         </li>
       </ul>

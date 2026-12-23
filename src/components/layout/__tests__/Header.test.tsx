@@ -13,6 +13,10 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+}));
+
 vi.mock("next-auth/react", () => ({
   useSession: () => useSessionMock(),
 }));

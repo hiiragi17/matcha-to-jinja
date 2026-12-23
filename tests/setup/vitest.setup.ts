@@ -27,8 +27,14 @@ vi.mock("@/i18n/navigation", async () => {
   };
 });
 
-// useLocale は NextIntlClientProvider を必要とするため、単体テストでは既定の ja にする。
-vi.mock("next-intl", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("next-intl")>()),
-  useLocale: () => "ja",
-}));
+// useTranslations / useLocale は Provider が必要なため、単体テストでは ja の文言で解決する。
+vi.mock("next-intl", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("next-intl")>();
+  const { default: messages } = await import("../../src/messages/ja.json");
+  return {
+    ...actual,
+    useLocale: () => "ja",
+    useTranslations: (namespace?: never) =>
+      actual.createTranslator({ locale: "ja", messages, namespace }),
+  };
+});

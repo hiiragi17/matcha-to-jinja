@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useSession } from "next-auth/react";
 import { HiHeart, HiHome, HiMapPin } from "react-icons/hi2";
@@ -37,20 +38,21 @@ function Tab({
 // スマホ幅ではハンバーガーメニューの代わりに画面下部の固定タブで主要導線を表示する。
 export default function BottomTabBar() {
   const pathname = usePathname();
+  const t = useTranslations("BottomTabBar");
   const { data: session } = useSession();
   const myHref = session?.user ? "/mypage" : "/auth/login";
 
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-paper lg:hidden"
-      aria-label="モバイルナビゲーション"
+      aria-label={t("label")}
     >
       <Link
         href="/"
         className="flex-1"
         aria-current={isActive(pathname, "/") ? "page" : undefined}
       >
-        <Tab active={isActive(pathname, "/")} label="ホーム">
+        <Tab active={isActive(pathname, "/")} label={t("home")}>
           <HiHome className="h-5 w-5" aria-hidden="true" />
         </Tab>
       </Link>
@@ -59,7 +61,7 @@ export default function BottomTabBar() {
         className="flex-1"
         aria-current={isActive(pathname, "/greenteas") ? "page" : undefined}
       >
-        <Tab active={isActive(pathname, "/greenteas")} label="抹茶">
+        <Tab active={isActive(pathname, "/greenteas")} label={t("greenteas")}>
           <ChawanIcon
             size={20}
             color={isActive(pathname, "/greenteas") ? ACTIVE_COLOR : INACTIVE_COLOR}
@@ -71,7 +73,7 @@ export default function BottomTabBar() {
         className="flex-1"
         aria-current={isActive(pathname, "/temples") ? "page" : undefined}
       >
-        <Tab active={isActive(pathname, "/temples")} label="神社">
+        <Tab active={isActive(pathname, "/temples")} label={t("temples")}>
           <ToriiIcon
             size={20}
             color={isActive(pathname, "/temples") ? ACTIVE_COLOR : INACTIVE_COLOR}
@@ -83,7 +85,7 @@ export default function BottomTabBar() {
         className="flex-1"
         aria-current={isActive(pathname, "/nearby") ? "page" : undefined}
       >
-        <Tab active={isActive(pathname, "/nearby")} label="現在地">
+        <Tab active={isActive(pathname, "/nearby")} label={t("nearby")}>
           <HiMapPin className="h-5 w-5" aria-hidden="true" />
         </Tab>
       </Link>
@@ -92,7 +94,7 @@ export default function BottomTabBar() {
         className="flex-1"
         aria-current={isActive(pathname, myHref) ? "page" : undefined}
       >
-        <Tab active={isActive(pathname, myHref)} label="マイ">
+        <Tab active={isActive(pathname, myHref)} label={t("my")}>
           <HiHeart className="h-5 w-5" aria-hidden="true" />
         </Tab>
       </Link>

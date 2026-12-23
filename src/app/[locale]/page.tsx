@@ -1,9 +1,11 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { ReactNode } from "react";
 import Logo from "@/components/brand/Logo";
 import Hairline from "@/components/brand/Hairline";
 import { ChawanIcon, ToriiIcon } from "@/components/brand/icons";
 import { PatternBackground } from "@/components/brand/patterns";
+import type { Locale } from "@/i18n/routing";
 
 type ActionRowProps = {
   href: string;
@@ -35,7 +37,13 @@ function ActionRow({ href, icon, bgClass, label, hint }: ActionRowProps) {
   );
 }
 
-export default function Home() {
+export default async function Home({
+  params,
+}: Readonly<{ params: Promise<{ locale: string }> }>) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Home" });
+
   return (
     <section className="relative flex min-h-[78vh] flex-col items-center justify-center overflow-hidden px-6 py-16">
       <PatternBackground id="home-asanoha" color="#706020" opacity={0.16} size={56} />
@@ -53,11 +61,7 @@ export default function Home() {
         <Logo variant="full" size={300} priority className="relative z-10" />
 
         <p className="text-center font-mincho text-[17px] leading-[2] text-ink">
-          折角京都に来たのなら、
-          <br />
-          抹茶スイーツ店と神社仏閣
-          <br />
-          どちらも欲張って巡ってみよう。
+          {t.rich("lead", { br: () => <br /> })}
         </p>
 
         <Hairline width={50} className="mt-2" />
@@ -67,14 +71,14 @@ export default function Home() {
             href="/greenteas"
             icon={<ChawanIcon size={22} color="#fbf6e5" />}
             bgClass="bg-matcha hover:bg-matcha-dark"
-            label="抹茶スイーツを探す"
+            label={t("greenteas")}
             hint="MATCHA SWEETS"
           />
           <ActionRow
             href="/temples"
             icon={<ToriiIcon size={22} color="#fbf6e5" />}
             bgClass="bg-bengara hover:bg-bengara-dark"
-            label="神社仏閣を探す"
+            label={t("temples")}
             hint="SHRINES & TEMPLES"
           />
           <ActionRow
@@ -85,7 +89,7 @@ export default function Home() {
               </span>
             }
             bgClass="bg-olive hover:bg-olive-dark"
-            label="現在地から両方を探す"
+            label={t("nearby")}
             hint="NEARBY · CURRENT LOCATION"
           />
         </div>

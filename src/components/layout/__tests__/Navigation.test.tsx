@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Navigation, { NAV_LINKS } from "@/components/layout/Navigation";
+import ja from "@/messages/ja.json";
 
 let currentPathname = "/";
 
@@ -23,7 +24,7 @@ describe("Navigation", () => {
 
     for (const link of NAV_LINKS) {
       expect(
-        screen.getByRole("link", { name: link.label }),
+        screen.getByRole("link", { name: ja.Navigation[link.key] }),
       ).toHaveAttribute("href", link.href);
     }
   });
