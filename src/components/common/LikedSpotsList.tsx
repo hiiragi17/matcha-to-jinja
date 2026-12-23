@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
 import { useSession } from "next-auth/react";
@@ -29,6 +29,8 @@ type LikesResponse = GreenteaLikeListResponse | TempleLikeListResponse;
 type SwrKey = readonly [string, string, string];
 
 export default function LikedSpotsList({ kind }: LikedSpotsListProps) {
+  const t = useTranslations("Likes");
+  const tAuth = useTranslations("Auth");
   const { status } = useSession();
   const authToken = useAuthToken();
   const locale = useLocale();
@@ -64,13 +66,13 @@ export default function LikedSpotsList({ kind }: LikedSpotsListProps) {
     return (
       <div className="border border-line-soft bg-paper px-5 py-6">
         <p className="font-serif-jp text-sm leading-[1.9] text-muted">
-          お気に入り一覧の表示にはログインが必要です。
+          {t("required")}
         </p>
         <Link
           href={`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
           className="mt-3 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          ログインへ
+          {tAuth("toLogin")}
         </Link>
       </div>
     );
@@ -82,8 +84,8 @@ export default function LikedSpotsList({ kind }: LikedSpotsListProps) {
 
   if (error) {
     const msg = isUnauthorized(error)
-      ? "ログインの有効期限が切れました。再度ログインしてください。"
-      : "お気に入りの取得に失敗しました。時間を置いてお試しください。";
+      ? t("expired")
+      : t("loadFailed");
     return (
       <p role="alert" className="font-sans-jp text-xs text-bengara">
         {msg}
@@ -98,7 +100,7 @@ export default function LikedSpotsList({ kind }: LikedSpotsListProps) {
     if (items.length === 0) {
       return (
         <p className="border border-line-soft bg-paper px-5 py-6 text-center font-serif-jp text-sm text-muted">
-          お気に入りに追加した抹茶店はまだありません。
+          {t("noGreenteas")}
         </p>
       );
     }
@@ -117,7 +119,7 @@ export default function LikedSpotsList({ kind }: LikedSpotsListProps) {
   if (items.length === 0) {
     return (
       <p className="border border-line-soft bg-paper px-5 py-6 text-center font-serif-jp text-sm text-muted">
-        お気に入りに追加した神社仏閣はまだありません。
+        {t("noTemples")}
       </p>
     );
   }

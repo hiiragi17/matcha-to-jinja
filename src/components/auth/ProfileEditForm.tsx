@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -24,6 +25,9 @@ type SwrKey = readonly [string, string];
 // 編集画面の初期値表示には GET /current_user を使う（NextAuth の session.user.name は
 // OAuth プロバイダの表示名で、Rails 側で更新した名前と食い違いうるため）。
 export default function ProfileEditForm() {
+  const t = useTranslations("Profile");
+  const tAuth = useTranslations("Auth");
+  const tLoader = useTranslations("Loader");
   const authToken = useAuthToken();
   const { status, update } = useSession();
   const callbackUrl = "/mypage/profile";
@@ -69,7 +73,7 @@ export default function ProfileEditForm() {
   if (status === "loading") {
     return (
       <p className="font-sans-jp text-[10px] tracking-[0.3em] text-muted">
-        読み込み中…
+        {tLoader("loading")}
       </p>
     );
   }
@@ -78,13 +82,13 @@ export default function ProfileEditForm() {
     return (
       <div className="border border-line-soft bg-paper px-5 py-6">
         <p className="font-serif-jp text-sm leading-[1.9] text-muted">
-          プロフィールの編集にはログインが必要です。
+          {t("required")}
         </p>
         <Link
           href={`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
           className="mt-3 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          ログインへ
+          {tAuth("toLogin")}
         </Link>
       </div>
     );
@@ -93,7 +97,7 @@ export default function ProfileEditForm() {
   if (isLoading) {
     return (
       <p className="font-sans-jp text-[10px] tracking-[0.3em] text-muted">
-        読み込み中…
+        {tLoader("loading")}
       </p>
     );
   }
@@ -101,7 +105,7 @@ export default function ProfileEditForm() {
   if (error && !sessionExpired) {
     return (
       <p role="alert" className="font-serif-jp text-sm text-muted">
-        プロフィールの取得に失敗しました。時間を置いてお試しください。
+        {t("loadFailed")}
       </p>
     );
   }
@@ -133,10 +137,10 @@ export default function ProfileEditForm() {
         return;
       }
       if (isValidationError(e)) {
-        setSubmitError(getApiErrorMessage(e, "入力内容を確認してください。"));
+        setSubmitError(getApiErrorMessage(e, t("invalid")));
         return;
       }
-      setSubmitError("保存に失敗しました。時間を置いてお試しください。");
+      setSubmitError(t("saveFailed"));
     }
   });
 
@@ -147,7 +151,7 @@ export default function ProfileEditForm() {
           htmlFor="profile-name"
           className="font-sans-jp text-[11px] tracking-[0.2em] text-olive"
         >
-          表示名 / NAME *
+          {t("name")}
         </label>
         <input
           id="profile-name"
@@ -163,7 +167,7 @@ export default function ProfileEditForm() {
             role="alert"
             className="font-sans-jp text-xs text-bengara"
           >
-            {errors.name.message}
+            {t("nameRequired")}
           </p>
         )}
       </div>
@@ -175,7 +179,7 @@ export default function ProfileEditForm() {
       )}
       {saved && !submitError && (
         <p className="font-sans-jp text-xs text-olive">
-          プロフィールを更新しました。
+          {t("saved")}
         </p>
       )}
 
@@ -185,7 +189,7 @@ export default function ProfileEditForm() {
           disabled={isSubmitting}
           className="border border-olive bg-olive px-6 py-2 font-mincho text-[13px] tracking-[0.15em] text-paper transition-colors hover:bg-olive-dark disabled:opacity-60"
         >
-          {isSubmitting ? "保存中…" : "変更を保存"}
+          {isSubmitting ? t("saving") : t("save")}
         </button>
       </div>
     </form>
