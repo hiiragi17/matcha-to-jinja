@@ -23,6 +23,11 @@ export async function generateMetadata(
   const siteName = t("siteName");
   const description = t("description");
   const resolved = await parent;
+  // 画像はルートのものを使い回すが、alt はルート側が日本語なので差し替える。
+  const withAlt = (images: Array<string | { url: string | URL }> | undefined) =>
+    (images ?? []).map((image) =>
+      typeof image === "string" ? { url: image, alt: siteName } : { ...image, alt: siteName },
+    );
 
   return {
     // absolute にしないと、ルートの template が付いて日本語のサイト名が混ざる。
@@ -34,13 +39,13 @@ export async function generateMetadata(
       siteName,
       title: siteName,
       description,
-      images: resolved.openGraph?.images ?? [],
+      images: withAlt(resolved.openGraph?.images),
     },
     twitter: {
       card: "summary_large_image",
       title: siteName,
       description,
-      images: resolved.twitter?.images ?? [],
+      images: withAlt(resolved.twitter?.images),
     },
     appleWebApp: { title: siteName },
   };

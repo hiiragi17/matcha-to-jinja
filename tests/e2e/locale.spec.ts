@@ -166,4 +166,7 @@ test.describe("規約ページとメタデータ", () => {
 test("/en のトップのタイトルに日本語のサイト名が混ざらない", async ({ page }) => {
   await page.goto("/en");
   await expect(page).toHaveTitle("Matcha to Jinja");
+  for (const selector of ['meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]']) {
+    await expect(page.locator(selector)).toHaveAttribute("content", "Matcha to Jinja");
+  }
 });
