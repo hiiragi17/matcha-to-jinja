@@ -140,3 +140,33 @@ test.describe("言語の切替", () => {
     );
   });
 });
+
+test.describe("規約ページとメタデータ", () => {
+  test("/en の利用規約・プライバシーは本文とタイトルが英語になる", async ({
+    page,
+  }) => {
+    for (const [path, title] of [
+      ["/en/terms", "Terms of Use"],
+      ["/en/privacy", "Privacy Policy"],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expect(page).toHaveTitle(`${title} | Matcha to Jinja`);
+      await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    }
+  });
+
+  test("ja の利用規約は日本語のまま", async ({ page }) => {
+    await page.goto("/terms");
+    await expect(page.getByRole("heading", { level: 1, name: "利用規約" })).toBeVisible();
+    await expect(page).toHaveTitle("利用規約 | 抹茶と神社。");
+  });
+});
+
+test("/en のトップのタイトルに日本語のサイト名が混ざらない", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page).toHaveTitle("Matcha to Jinja");
+  for (const selector of ['meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]']) {
+    await expect(page.locator(selector)).toHaveAttribute("content", "Matcha to Jinja");
+  }
+});
