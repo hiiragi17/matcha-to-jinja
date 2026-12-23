@@ -162,3 +162,8 @@ test.describe("規約ページとメタデータ", () => {
     await expect(page).toHaveTitle("利用規約 | 抹茶と神社。");
   });
 });
+
+test("/en のトップのタイトルに日本語のサイト名が混ざらない", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page).toHaveTitle("Matcha to Jinja");
+});

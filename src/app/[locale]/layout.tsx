@@ -25,7 +25,8 @@ export async function generateMetadata(
   const resolved = await parent;
 
   return {
-    title: { default: siteName, template: `%s | ${siteName}` },
+    // absolute にしないと、ルートの template が付いて日本語のサイト名が混ざる。
+    title: { absolute: siteName, template: `%s | ${siteName}` },
     description,
     openGraph: {
       type: "website",
