@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
@@ -22,6 +23,7 @@ type RouteListProps = {
 type SwrKey = readonly [string, string, number];
 
 export default function RouteList({ page = 1 }: RouteListProps) {
+  const t = useTranslations("Routes");
   const authToken = useAuthToken();
   const handleSessionExpired = useSessionExpiredHandler("/routes");
   const [deletingId, setDeletingId] = useState<number | null>(null);
@@ -45,7 +47,7 @@ export default function RouteList({ page = 1 }: RouteListProps) {
       await handleSessionExpired();
       return;
     }
-    if (!window.confirm("このコースを削除しますか？")) return;
+    if (!window.confirm(t("confirmDelete"))) return;
     setDeletingId(id);
     try {
       await deleteRoute(id, authToken);
@@ -70,7 +72,7 @@ export default function RouteList({ page = 1 }: RouteListProps) {
         await handleSessionExpired();
         return;
       }
-      window.alert("削除に失敗しました。時間を置いてお試しください。");
+      window.alert(t("deleteFailed"));
     } finally {
       setDeletingId(null);
     }
@@ -80,13 +82,13 @@ export default function RouteList({ page = 1 }: RouteListProps) {
     return (
       <div className="border border-line-soft bg-paper px-5 py-6">
         <p className="font-serif-jp text-sm leading-[1.9] text-muted">
-          モデルコースの表示・作成にはログインが必要です。
+          {t("requiredList")}
         </p>
         <Link
           href="/auth/login?callbackUrl=%2Froutes"
           className="mt-3 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          ログインへ
+          {t("login")}
         </Link>
       </div>
     );
@@ -96,13 +98,13 @@ export default function RouteList({ page = 1 }: RouteListProps) {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <p className="font-sans-jp text-[11px] tracking-[0.2em] text-muted">
-          {data ? `${data.meta.total_count} 件のコース` : ""}
+          {data ? t("total", { count: data.meta.total_count }) : ""}
         </p>
         <Link
           href="/routes/new"
           className="border border-olive bg-olive px-5 py-2 font-mincho text-[13px] tracking-[0.15em] text-paper transition-colors hover:bg-olive-dark"
         >
-          ＋ 新しいコース
+          {t("new")}
         </Link>
       </div>
 
@@ -111,12 +113,12 @@ export default function RouteList({ page = 1 }: RouteListProps) {
       ) : error ? (
         <p role="alert" className="font-sans-jp text-xs text-bengara">
           {isUnauthorized(error)
-            ? "ログインの有効期限が切れました。再度ログインしてください。"
-            : "コースの取得に失敗しました。時間を置いてお試しください。"}
+            ? t("expired")
+            : t("loadFailed")}
         </p>
       ) : !data || data.data.length === 0 ? (
         <p className="border border-line-soft bg-paper px-5 py-8 text-center font-serif-jp text-sm text-muted">
-          まだモデルコースがありません。「＋ 新しいコース」から作成してみましょう。
+          {t("none")}
         </p>
       ) : (
         <ul className="flex flex-col gap-4">
@@ -138,7 +140,7 @@ export default function RouteList({ page = 1 }: RouteListProps) {
                   </p>
                 )}
                 <p className="font-sans-jp text-[11px] tracking-[0.15em] text-olive">
-                  スポット {route.spot_count} 件
+                  {t("spotCount", { count: route.spot_count })}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -146,7 +148,7 @@ export default function RouteList({ page = 1 }: RouteListProps) {
                   href={`/routes/${route.id}`}
                   className="border border-line px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:border-olive hover:text-olive"
                 >
-                  詳細
+                  {t("view")}
                 </Link>
                 <button
                   type="button"
@@ -154,7 +156,7 @@ export default function RouteList({ page = 1 }: RouteListProps) {
                   disabled={deletingId === route.id}
                   className="border border-bengara px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-bengara transition-colors hover:bg-bengara hover:text-paper disabled:opacity-50"
                 >
-                  {deletingId === route.id ? "削除中…" : "削除"}
+                  {deletingId === route.id ? t("deleting") : t("delete")}
                 </button>
               </div>
             </li>

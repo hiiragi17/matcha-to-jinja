@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
 import useSWR from "swr";
@@ -22,6 +22,7 @@ type SwrKey = readonly [string, string, string];
 export default function RouteEditForm({ id }: RouteEditFormProps) {
   const authToken = useAuthToken();
   const locale = useLocale();
+  const t = useTranslations("Routes");
   const callbackUrl = `/routes/${id}/edit`;
   const handleSessionExpired = useSessionExpiredHandler(callbackUrl);
 
@@ -43,13 +44,13 @@ export default function RouteEditForm({ id }: RouteEditFormProps) {
     return (
       <div className="border border-line-soft bg-paper px-5 py-6">
         <p className="font-serif-jp text-sm leading-[1.9] text-muted">
-          コースの編集にはログインが必要です。
+          {t("requiredEdit")}
         </p>
         <Link
           href={`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
           className="mt-3 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          ログインへ
+          {t("login")}
         </Link>
       </div>
     );
@@ -65,14 +66,14 @@ export default function RouteEditForm({ id }: RouteEditFormProps) {
       <div className="border border-line-soft bg-paper px-5 py-8 text-center">
         <p role="alert" className="font-serif-jp text-sm text-muted">
           {notFound
-            ? "コースが見つかりませんでした。"
-            : "コースの取得に失敗しました。時間を置いてお試しください。"}
+            ? t("notFound")
+            : t("loadFailed")}
         </p>
         <Link
           href="/routes"
           className="mt-4 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          コース一覧へ
+          {t("toList")}
         </Link>
       </div>
     );

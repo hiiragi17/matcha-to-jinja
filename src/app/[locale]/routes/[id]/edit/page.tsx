@@ -1,20 +1,30 @@
 import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import Hairline from "@/components/brand/Hairline";
 import RouteEditForm from "@/components/route/RouteEditForm";
 
-export const metadata: Metadata = {
-  title: "コースを編集",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Routes" });
+  return { title: t("edit") };
+}
 
-type RouteParams = { id: string };
+type RouteParams = { locale: string; id: string };
 
 export default async function EditRoutePage({
   params,
 }: {
   params: Promise<RouteParams>;
 }) {
-  const { id } = await params;
+  const { locale, id } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Routes" });
 
   return (
     <section className="mx-auto w-full max-w-3xl px-6 py-16">
@@ -23,14 +33,14 @@ export default async function EditRoutePage({
           href={`/routes/${id}`}
           className="font-sans-jp text-xs tracking-[0.15em] text-olive transition-colors hover:text-olive-dark"
         >
-          ← コース詳細へ戻る
+          {t("backToDetail")}
         </Link>
       </div>
       <p className="font-sans-jp text-[10px] font-medium tracking-[0.4em] text-olive">
         MODEL COURSE / EDIT
       </p>
       <h1 className="mt-3 font-mincho text-3xl font-semibold tracking-[0.05em] text-ink">
-        コースを編集
+        {t("edit")}
       </h1>
       <Hairline width={40} className="mt-5" />
 

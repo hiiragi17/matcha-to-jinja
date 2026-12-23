@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
@@ -30,6 +30,7 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
   const router = useRouter();
   const authToken = useAuthToken();
   const locale = useLocale();
+  const t = useTranslations("Routes");
   const callbackUrl = `/routes/${id}`;
   const handleSessionExpired = useSessionExpiredHandler(callbackUrl);
   const [deleting, setDeleting] = useState(false);
@@ -53,7 +54,7 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
       await handleSessionExpired();
       return;
     }
-    if (!window.confirm("このコースを削除しますか？")) return;
+    if (!window.confirm(t("confirmDelete"))) return;
     setDeleting(true);
     try {
       await deleteRoute(id, authToken);
@@ -64,7 +65,7 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
         await handleSessionExpired();
         return;
       }
-      window.alert("削除に失敗しました。時間を置いてお試しください。");
+      window.alert(t("deleteFailed"));
       setDeleting(false);
     }
   };
@@ -73,13 +74,13 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
     return (
       <div className="border border-line-soft bg-paper px-5 py-6">
         <p className="font-serif-jp text-sm leading-[1.9] text-muted">
-          コースの表示にはログインが必要です。
+          {t("requiredView")}
         </p>
         <Link
           href={`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
           className="mt-3 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          ログインへ
+          {t("login")}
         </Link>
       </div>
     );
@@ -95,14 +96,14 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
       <div className="border border-line-soft bg-paper px-5 py-8 text-center">
         <p role="alert" className="font-serif-jp text-sm text-muted">
           {notFound
-            ? "コースが見つかりませんでした。削除された可能性があります。"
-            : "コースの取得に失敗しました。時間を置いてお試しください。"}
+            ? t("notFoundDeleted")
+            : t("loadFailed")}
         </p>
         <Link
           href="/routes"
           className="mt-4 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          コース一覧へ
+          {t("toList")}
         </Link>
       </div>
     );
@@ -128,7 +129,7 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
               href={`/routes/${route.id}/edit`}
               className="border border-line px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:border-olive hover:text-olive"
             >
-              編集
+              {t("editButton")}
             </Link>
             <button
               type="button"
@@ -136,7 +137,7 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
               disabled={deleting}
               className="border border-bengara px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-bengara transition-colors hover:bg-bengara hover:text-paper disabled:opacity-50"
             >
-              {deleting ? "削除中…" : "削除"}
+              {deleting ? t("deleting") : t("delete")}
             </button>
           </div>
         </div>
@@ -152,7 +153,7 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
               SPOTS
             </dt>
             <dd className="mt-1 font-mincho text-lg text-ink">
-              {route.spots.length} 件
+              {t("count", { count: route.spots.length })}
             </dd>
           </div>
         </dl>
@@ -174,6 +175,7 @@ export default function RouteDetailView({ id }: RouteDetailViewProps) {
 }
 
 function SpotRow({ spot, next }: { spot: RouteSpot; next?: RouteSpot }) {
+  const t = useTranslations("Routes");
   const href =
     spot.spot_type === "greentea"
       ? `/greenteas/${spot.id}`
@@ -221,7 +223,7 @@ function SpotRow({ spot, next }: { spot: RouteSpot; next?: RouteSpot }) {
               rel="noopener noreferrer"
               className="underline underline-offset-2 transition-colors hover:text-olive"
             >
-              Googleマップで行き方を見る
+              {t("directions")}
             </a>
           )}
         </div>

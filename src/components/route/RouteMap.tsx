@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import {
   AdvancedMarker,
   APIProvider,
@@ -18,6 +19,7 @@ type RouteMapProps = {
 const KYOTO_CENTER = { lat: 35.0116, lng: 135.7681 };
 
 export default function RouteMap({ spots }: RouteMapProps) {
+  const t = useTranslations("Routes");
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
   // 参照を安定させ、RoutePolyline / FitBounds の effect が親の再描画で
   // 無駄に再実行されないようにする（ユーザーの pan/zoom を保持）。
@@ -28,8 +30,7 @@ export default function RouteMap({ spots }: RouteMapProps) {
     return (
       <div className="border border-bengara bg-paper px-5 py-6">
         <p className="font-serif-jp text-sm leading-relaxed text-bengara-dark">
-          Google Maps の API キーが設定されていません。NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
-          を .env.local に設定すると地図が表示されます。
+          {t("mapKeyMissing")}
         </p>
       </div>
     );
@@ -39,7 +40,7 @@ export default function RouteMap({ spots }: RouteMapProps) {
     return (
       <div className="border border-line bg-paper px-5 py-6">
         <p className="font-serif-jp text-sm text-muted">
-          地図に表示できるスポットがありません。
+          {t("mapEmpty")}
         </p>
       </div>
     );
