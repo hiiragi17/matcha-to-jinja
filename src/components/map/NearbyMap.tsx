@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import {
@@ -65,6 +66,7 @@ function formatDistance(meters: number): string {
 }
 
 export default function NearbyMap() {
+  const locale = useLocale();
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
   const hasMapsConfig = Boolean(apiKey);
   const [geo, setGeo] = useState<GeoState>({ status: "idle" });
@@ -134,7 +136,7 @@ export default function NearbyMap() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setFetchState({ status: "loading" });
     setSelected(null);
-    getNearby({ lat: origin.lat, lng: origin.lng, radius })
+    getNearby({ lat: origin.lat, lng: origin.lng, radius }, locale)
       .then((data) => {
         if (!cancelled) setFetchState({ status: "success", data });
       })
@@ -149,7 +151,7 @@ export default function NearbyMap() {
     return () => {
       cancelled = true;
     };
-  }, [hasMapsConfig, origin, radius]);
+  }, [hasMapsConfig, origin, radius, locale]);
 
   if (!hasMapsConfig) {
     return (

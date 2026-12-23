@@ -43,6 +43,7 @@ export default async function TemplesPage({
   params: Promise<{ locale: string }>;
   searchParams: Promise<SearchParams>;
 }) {
+  const { locale } = await routeParams;
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
   const areaIds = normalizeIds(sp.area);
@@ -54,8 +55,8 @@ export default async function TemplesPage({
         name_cont: sp.q,
         temple_areas_area_id_eq_any: areaIds.length > 0 ? areaIds : undefined,
       },
-    }),
-    getAreas(),
+    }, undefined, locale),
+    getAreas(locale),
   ]);
 
   const preservedQuery = buildPreservedQuery(sp);
@@ -66,7 +67,6 @@ export default async function TemplesPage({
     const params = new URLSearchParams(preservedQuery);
     if (meta.total_pages > 1) params.set("page", String(meta.total_pages));
     const query = params.toString();
-    const { locale } = await routeParams;
     redirect(localizePath(query ? `/temples?${query}` : "/temples", locale));
   }
 

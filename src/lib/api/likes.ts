@@ -4,18 +4,24 @@ import type {
   TempleLikeListResponse,
   TempleLikeResponse,
 } from "@/types";
-import { apiClient } from "./client";
+import { apiClient, withLocale } from "./client";
 
 export function getGreenteaLikes(
   authToken: string,
+  locale?: string,
 ): Promise<GreenteaLikeListResponse> {
-  return apiClient<GreenteaLikeListResponse>("/greentea_likes", { authToken });
+  return apiClient<GreenteaLikeListResponse>(withLocale("/greentea_likes", locale), {
+    authToken,
+  });
 }
 
 export function getTempleLikes(
   authToken: string,
+  locale?: string,
 ): Promise<TempleLikeListResponse> {
-  return apiClient<TempleLikeListResponse>("/temple_likes", { authToken });
+  return apiClient<TempleLikeListResponse>(withLocale("/temple_likes", locale), {
+    authToken,
+  });
 }
 
 export function likeGreentea(

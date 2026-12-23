@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
@@ -23,23 +24,24 @@ type RouteDetailViewProps = {
   id: string;
 };
 
-type SwrKey = readonly [string, string];
+type SwrKey = readonly [string, string, string];
 
 export default function RouteDetailView({ id }: RouteDetailViewProps) {
   const router = useRouter();
   const authToken = useAuthToken();
+  const locale = useLocale();
   const callbackUrl = `/routes/${id}`;
   const handleSessionExpired = useSessionExpiredHandler(callbackUrl);
   const [deleting, setDeleting] = useState(false);
 
-  const fetcher = ([, token]: SwrKey): Promise<RouteDetailResponse> =>
-    getRoute(id, token);
+  const fetcher = ([, token, lang]: SwrKey): Promise<RouteDetailResponse> =>
+    getRoute(id, token, lang);
 
   const { data, error, isLoading } = useSWR<
     RouteDetailResponse,
     ApiError,
     SwrKey | null
-  >(authToken ? ([`/routes/${id}`, authToken] as const) : null, fetcher);
+  >(authToken ? ([`/routes/${id}`, authToken, locale] as const) : null, fetcher);
 
   const sessionExpired = !!error && isUnauthorized(error);
   useEffect(() => {

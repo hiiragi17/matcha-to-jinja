@@ -88,7 +88,7 @@ describe("/greenteas page — SSR 境界", () => {
     expect(getGreenteasMock).toHaveBeenCalledWith({
       page: 9,
       q: { name_cont: undefined, greentea_genres_genre_id_eq_any: [1, 3] },
-    });
+    }, undefined, "ja");
   });
 
   it("genre= が空文字のときは未指定として扱う（Number('')=0 による誤絞り込みを防ぐ）", async () => {
@@ -103,7 +103,7 @@ describe("/greenteas page — SSR 境界", () => {
     expect(getGreenteasMock).toHaveBeenCalledWith({
       page: 1,
       q: { name_cont: undefined, greentea_genres_genre_id_eq_any: undefined },
-    });
+    }, undefined, "ja");
   });
 
   it("page が範囲内なら redirect は呼ばれない", async () => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
@@ -346,26 +347,28 @@ function SpotPicker({
 }) {
   // 実 API 連携時にキー入力ごとのリクエストを抑えるため、SWR キーに渡す
   // 検索語をデバウンスする（入力自体は即時反映しつつ、フェッチだけ遅らせる）。
+  const locale = useLocale();
   const [debouncedSearch, setDebouncedSearch] = useState(search);
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 250);
     return () => clearTimeout(timer);
   }, [search]);
 
-  const fetcher = ([, kind, term]: readonly [
+  const fetcher = ([, kind, term, lang]: readonly [
     string,
     SpotType,
     string,
+    string,
   ]): Promise<CandidateResponse> =>
     kind === "greentea"
-      ? getGreenteas({ q: { name_cont: term } })
-      : getTemples({ q: { name_cont: term } });
+      ? getGreenteas({ q: { name_cont: term } }, undefined, lang)
+      : getTemples({ q: { name_cont: term } }, undefined, lang);
 
   const { data, error, isLoading } = useSWR<
     CandidateResponse,
     ApiError,
-    readonly [string, SpotType, string]
-  >(["/route-candidates", tab, debouncedSearch] as const, fetcher, {
+    readonly [string, SpotType, string, string]
+  >(["/route-candidates", tab, debouncedSearch, locale] as const, fetcher, {
     keepPreviousData: true,
   });
 

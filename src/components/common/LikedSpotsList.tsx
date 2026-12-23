@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
 import { useSession } from "next-auth/react";
@@ -25,22 +26,23 @@ type LikedSpotsListProps = {
 };
 
 type LikesResponse = GreenteaLikeListResponse | TempleLikeListResponse;
-type SwrKey = readonly [string, string];
+type SwrKey = readonly [string, string, string];
 
 export default function LikedSpotsList({ kind }: LikedSpotsListProps) {
   const { status } = useSession();
   const authToken = useAuthToken();
+  const locale = useLocale();
   const callbackUrl =
     kind === "greentea" ? "/mypage/greentea-likes" : "/mypage/temple-likes";
   const handleSessionExpired = useSessionExpiredHandler(callbackUrl);
 
   // フェッチャーは SWR から渡されるキー（authToken を含む）からトークンを取り出す。
   // クロージャ越しの authToken に依存するとキャッシュ無効化のタイミングがずれる。
-  const fetcher = ([, token]: SwrKey): Promise<LikesResponse> =>
-    kind === "greentea" ? getGreenteaLikes(token) : getTempleLikes(token);
+  const fetcher = ([, token, lang]: SwrKey): Promise<LikesResponse> =>
+    kind === "greentea" ? getGreenteaLikes(token, lang) : getTempleLikes(token, lang);
 
   const { data, error, isLoading } = useSWR<LikesResponse, ApiError, SwrKey | null>(
-    authToken ? ([`/${kind}_likes`, authToken] as const) : null,
+    authToken ? ([`/${kind}_likes`, authToken, locale] as const) : null,
     fetcher,
   );
 

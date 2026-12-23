@@ -26,3 +26,9 @@ vi.mock("@/i18n/navigation", async () => {
     usePathname: () => navigation.usePathname(),
   };
 });
+
+// useLocale は NextIntlClientProvider を必要とするため、単体テストでは既定の ja にする。
+vi.mock("next-intl", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next-intl")>()),
+  useLocale: () => "ja",
+}));

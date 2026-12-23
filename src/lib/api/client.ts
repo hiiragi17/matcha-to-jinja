@@ -64,6 +64,14 @@ export async function apiClient<T>(
   return JSON.parse(text) as T;
 }
 
+// Rails の `?locale=` を付ける。既定の ja では付けず、従来と同じ URL にする。
+// ロケールは呼び出し側が明示する。管理画面は日本語の生の値を編集するため渡さない
+// （渡すと英語の値がフォームに入り、保存で日本語の列を上書きしてしまう）。
+export function withLocale(endpoint: string, locale?: string): string {
+  if (locale !== "en") return endpoint;
+  return `${endpoint}${endpoint.includes("?") ? "&" : "?"}locale=${locale}`;
+}
+
 // Ransack 形式（q[name_cont] 等）を含むクエリ文字列を組み立てる。
 // ネストしたオブジェクトは `key[nestedKey]` 形式に展開する。
 // 配列値は `key[]=v1&key[]=v2` 形式に展開する（Ransack の `_in` / `_eq_any` 等の複数値述語向け）。
