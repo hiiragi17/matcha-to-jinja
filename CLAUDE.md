@@ -103,7 +103,7 @@ src/
 next-intl（`ja` 既定 / `en`）。追跡 issue は #191、API 側は greentea_temple#384。
 
 - **ルーティング**: ページは `src/app/[locale]/` 配下。`localePrefix: "as-needed"` なので ja は既存 URL のまま、en は `/en/...`。設定は `src/i18n/routing.ts`、`src/proxy.ts`（Next 16 では middleware ではなく proxy）がロケールを解決する。
-- **自動振り分けはオフ**（`localeDetection: false`）: 文言の英語化が終わるまで `Accept-Language` では `/en` に飛ばさない（言語の切替はヘッダーの `LanguageSwitcher`）。文言の切り出しがすべて終わった PR で有効にする。
+- **自動振り分け**: 接頭辞の無い URL は `NEXT_LOCALE` Cookie（言語切替で選んだ値、1 年保持）→ `Accept-Language` の順で言語を決める。E2E は Playwright の既定ロケールが `en-US` のため、ja の画面を見るテストはロケールを `ja-JP` にする。
 - **ナビゲーション**: 新規・改修するコードでは `next/link` / `next/navigation` ではなく `@/i18n/navigation` の `Link` / `usePathname` / `useRouter` を使う（ロケール接頭辞を自動で付け外しする）。サーバー側の `redirect` や `signIn` の戻り先は `next/navigation` と `@/i18n/localize-path` の `localizePath` を組み合わせる。
 - **メッセージ**: `src/messages/{ja,en}.json`。ja を正とし、`src/types/next-intl.d.ts` で en が同じ形であることを型で縛る。
 - **静的レンダリングを保つ**: ページ・レイアウトで next-intl の API を使うときは、先に `setRequestLocale(locale)` を呼ぶ（呼ばないとリクエストヘッダーを読んで動的レンダリングになる）。`src/app/not-found.tsx` も同様の理由でヘッダーを読まない（読むと全ページが動的になる）。
