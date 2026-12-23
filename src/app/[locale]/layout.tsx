@@ -1,11 +1,48 @@
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import SiteDocument from "@/components/layout/SiteDocument";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+// ja はルート（app/layout.tsx）のメタデータをそのまま使い、ほかの言語だけ上書きする。
+// openGraph / twitter を定義すると親の画像が落ちるため、parent の解決済み画像を引き継ぐ。
+export async function generateMetadata(
+  { params }: { params: Promise<{ locale: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale) || locale === routing.defaultLocale) {
+    return {};
+  }
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  const siteName = t("siteName");
+  const description = t("description");
+  const resolved = await parent;
+
+  return {
+    title: { default: siteName, template: `%s | ${siteName}` },
+    description,
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName,
+      title: siteName,
+      description,
+      images: resolved.openGraph?.images ?? [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteName,
+      description,
+      images: resolved.twitter?.images ?? [],
+    },
+    appleWebApp: { title: siteName },
+  };
 }
 
 export default async function LocaleLayout({

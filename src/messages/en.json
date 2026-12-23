@@ -1,4 +1,8 @@
 {
+  "Meta": {
+    "siteName": "Matcha to Jinja",
+    "description": "An unofficial guide linking Kyoto's matcha sweets shops with its shrines and temples by how close they are. Find a shrine near a shop, or sweets near a shrine."
+  },
   "Header": {
     "homeLabel": "Matcha to Jinja, go to the top page",
     "favorites": "Favorites",

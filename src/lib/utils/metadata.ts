@@ -1,6 +1,9 @@
 import type { Metadata, ResolvingMetadata } from "next";
 
-const SITE_NAME = "抹茶と神社。";
+const SITE_NAMES: Record<string, string> = {
+  ja: "抹茶と神社。",
+  en: "Matcha to Jinja",
+};
 
 // 抹茶店/神社仏閣など、スポット詳細ページ共通の OGP / Twitter カードを組み立てる。
 // nested な openGraph / twitter を定義すると親（ルート）の設定を shallow merge で
@@ -23,7 +26,7 @@ export async function buildSpotMetadata(
     openGraph: {
       type: "article",
       locale: locale === "en" ? "en_US" : "ja_JP",
-      siteName: SITE_NAME,
+      siteName: SITE_NAMES[locale] ?? SITE_NAMES.ja,
       title: name,
       description,
       images: ogImages,
