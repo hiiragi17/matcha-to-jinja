@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 import { useRouter } from "@/i18n/navigation";
 import { useState, useTransition } from "react";
@@ -30,6 +31,7 @@ export default function LikeButton({
   initialLiked,
   callbackUrl,
 }: LikeButtonProps) {
+  const t = useTranslations("Likes");
   const router = useRouter();
   const authToken = useAuthToken();
   // セッション取得中は authToken も undefined になるため、未ログインと区別する。
@@ -74,7 +76,7 @@ export default function LikeButton({
           await handleSessionExpired();
           return;
         }
-        setError("通信に失敗しました。もう一度お試しください。");
+        setError(t("failed"));
       }
     });
   };
@@ -86,7 +88,7 @@ export default function LikeButton({
         onClick={toggle}
         disabled={pending || sessionLoading}
         aria-pressed={liked}
-        aria-label={liked ? "お気に入りを解除" : "お気に入りに追加"}
+        aria-label={liked ? t("remove") : t("add")}
         className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-sans-jp text-[11px] transition-colors disabled:opacity-60 ${
           liked
             ? "border-bengara bg-bengara text-paper hover:bg-bengara-dark"

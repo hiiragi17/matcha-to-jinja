@@ -1,11 +1,14 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useSession } from "next-auth/react";
 import Hairline from "@/components/brand/Hairline";
 import Loader from "@/components/common/Loader";
 
 export default function MyPage() {
+  const t = useTranslations("MyPage");
+  const tAuth = useTranslations("Auth");
   const { data: session, status } = useSession();
 
   if (status === "loading") {
@@ -16,20 +19,20 @@ export default function MyPage() {
     return (
       <section className="mx-auto flex min-h-[60vh] w-full max-w-md flex-col items-center px-6 py-16 text-center">
         <p className="font-sans-jp text-[10px] font-medium tracking-[0.4em] text-olive">
-          ログインが必要です / SIGN IN REQUIRED
+          {t("requiredEyebrow")}
         </p>
         <h1 className="mt-3 font-mincho text-3xl font-semibold tracking-[0.05em] text-ink">
-          マイページ
+          {t("title")}
         </h1>
         <Hairline width={40} className="mt-5" />
         <p className="mt-5 font-serif-jp text-sm leading-[2] text-muted">
-          マイページのご利用にはログインが必要です。
+          {t("required")}
         </p>
         <Link
           href="/auth/login"
           className="mt-8 border border-olive px-5 py-2.5 font-mincho text-[13px] tracking-[0.15em] text-ink transition-colors hover:bg-olive hover:text-paper"
         >
-          ログインへ
+          {tAuth("toLogin")}
         </Link>
       </section>
     );
@@ -40,10 +43,10 @@ export default function MyPage() {
   return (
     <section className="mx-auto w-full max-w-3xl px-6 py-16">
       <p className="font-sans-jp text-[10px] font-medium tracking-[0.4em] text-olive">
-        マイページ / MY PAGE
+        {t("eyebrow")}
       </p>
       <h1 className="mt-3 font-mincho text-3xl font-semibold tracking-[0.05em] text-ink">
-        こんにちは、{user.name ?? "ゲスト"}さん
+        {t("greeting", { name: user.name ?? t("guest") })}
       </h1>
       <Hairline width={40} className="mt-5" />
 
@@ -56,10 +59,10 @@ export default function MyPage() {
             FAVORITES — GREENTEA
           </p>
           <p className="mt-3 font-mincho text-xl text-ink">
-            お気に入りの抹茶店
+            {t("greenteaLikes")}
           </p>
           <p className="mt-3 font-serif-jp text-xs leading-[1.9] text-muted">
-            これまでに気になった抹茶スイーツのお店を一覧で。
+            {t("greenteaLikesText")}
           </p>
         </Link>
         <Link
@@ -70,10 +73,10 @@ export default function MyPage() {
             FAVORITES — TEMPLES
           </p>
           <p className="mt-3 font-mincho text-xl text-ink">
-            お気に入りの神社仏閣
+            {t("templeLikes")}
           </p>
           <p className="mt-3 font-serif-jp text-xs leading-[1.9] text-muted">
-            参拝・散策で気に入った社寺をいつでも見返せます。
+            {t("templeLikesText")}
           </p>
         </Link>
         <Link
@@ -83,9 +86,9 @@ export default function MyPage() {
           <p className="font-sans-jp text-[10px] tracking-[0.3em] text-olive">
             MODEL COURSE
           </p>
-          <p className="mt-3 font-mincho text-xl text-ink">モデルコース</p>
+          <p className="mt-3 font-mincho text-xl text-ink">{t("course")}</p>
           <p className="mt-3 font-serif-jp text-xs leading-[1.9] text-muted">
-            抹茶スイーツ店と神社仏閣を組み合わせて、自分だけの巡りコースを作成・保存できます。
+            {t("courseText")}
           </p>
         </Link>
         <Link
@@ -95,9 +98,9 @@ export default function MyPage() {
           <p className="font-sans-jp text-[10px] tracking-[0.3em] text-olive">
             PROFILE
           </p>
-          <p className="mt-3 font-mincho text-xl text-ink">プロフィール編集</p>
+          <p className="mt-3 font-mincho text-xl text-ink">{t("profile")}</p>
           <p className="mt-3 font-serif-jp text-xs leading-[1.9] text-muted">
-            表示名を変更できます。
+            {t("profileText")}
           </p>
         </Link>
       </div>

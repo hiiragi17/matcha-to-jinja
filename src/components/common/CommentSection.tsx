@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useState, useTransition } from "react";
 import { HiTrash } from "react-icons/hi2";
@@ -26,11 +27,11 @@ type CommentSectionProps = {
 
 const MAX_BODY_LENGTH = 500;
 
-function formatDate(iso: string): string {
+function formatDate(iso: string, locale: string): string {
   try {
-    return new Intl.DateTimeFormat("ja-JP", {
+    return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", {
       year: "numeric",
-      month: "2-digit",
+      month: locale === "en" ? "short" : "2-digit",
       day: "2-digit",
     }).format(new Date(iso));
   } catch {
@@ -55,6 +56,9 @@ export default function CommentSection({
   initialComments,
   callbackUrl,
 }: CommentSectionProps) {
+  const t = useTranslations("Comments");
+  const tAuth = useTranslations("Auth");
+  const locale = useLocale();
   const authToken = useAuthToken();
   const handleSessionExpired = useSessionExpiredHandler(callbackUrl);
   const [comments, setComments] = useState<Comment[]>(initialComments);
@@ -87,9 +91,7 @@ export default function CommentSection({
         // （API 側のルートキーずれ等の契約不一致）で、本文も投稿者も欠けた
         // 「匿名ユーザー」のカードを一覧へ差し込んでしまわないようにする。
         if (!isRenderableComment(comment)) {
-          setSubmitError(
-            "投稿は完了しましたが、表示の更新に失敗しました。ページを再読み込みしてください。",
-          );
+          setSubmitError(t("reloadNeeded"));
           return;
         }
         setComments((prev) => [
@@ -102,10 +104,10 @@ export default function CommentSection({
           return;
         }
         if (isValidationError(e)) {
-          setSubmitError(getApiErrorMessage(e, "投稿内容を確認してください。"));
+          setSubmitError(getApiErrorMessage(e, t("invalid")));
           return;
         }
-        setSubmitError("投稿に失敗しました。時間を置いてお試しください。");
+        setSubmitError(t("postFailed"));
       }
     });
   };
@@ -113,7 +115,7 @@ export default function CommentSection({
   const handleDelete = (commentId: number) => {
     if (!authToken) return;
     if (typeof window !== "undefined") {
-      const ok = window.confirm("この口コミを削除しますか？");
+      const ok = window.confirm(t("confirmDelete"));
       if (!ok) return;
     }
     setDeleteError(null);
@@ -134,10 +136,10 @@ export default function CommentSection({
           return;
         }
         if (isForbidden(e)) {
-          setDeleteError("この口コミを削除する権限がありません。");
+          setDeleteError(t("forbidden"));
           return;
         }
-        setDeleteError("削除に失敗しました。");
+        setDeleteError(t("deleteFailed"));
       }
     });
   };
@@ -153,7 +155,7 @@ export default function CommentSection({
             htmlFor="comment-body"
             className="font-sans-jp text-[10px] tracking-[0.3em] text-olive"
           >
-            口コミを書く / WRITE
+            {t("write")}
           </label>
           <textarea
             id="comment-body"
@@ -163,7 +165,7 @@ export default function CommentSection({
             // ハードカットは + 100 文字までで、上限超過は文字数カウンタを
             // 赤くしてユーザーに気付かせ送信ボタンを無効化する UX を取る。
             maxLength={MAX_BODY_LENGTH + 100}
-            placeholder="感想や訪問のメモを残してみましょう"
+            placeholder={t("placeholder")}
             disabled={submitting}
             className="w-full resize-y border border-line bg-washi px-3 py-2 font-serif-jp text-sm leading-[1.9] text-ink focus:outline-none focus:ring-1 focus:ring-olive disabled:opacity-60"
           />
@@ -180,7 +182,7 @@ export default function CommentSection({
               disabled={!canSubmit}
               className="border border-olive bg-olive px-5 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-paper transition-colors hover:bg-olive-dark disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
             >
-              {submitting ? "送信中…" : "投稿する"}
+              {submitting ? t("sending") : t("post")}
             </button>
           </div>
           {submitError && (
@@ -192,13 +194,13 @@ export default function CommentSection({
       ) : (
         <div className="border border-line-soft bg-paper px-5 py-5">
           <p className="font-serif-jp text-sm leading-[1.9] text-muted">
-            口コミの投稿にはログインが必要です。
+            {t("required")}
           </p>
           <Link
             href={`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
             className="mt-3 inline-block border border-olive px-4 py-1.5 font-mincho text-[13px] tracking-[0.12em] text-ink transition-colors hover:bg-olive hover:text-paper"
           >
-            ログインへ
+            {tAuth("toLogin")}
           </Link>
         </div>
       )}
@@ -211,7 +213,7 @@ export default function CommentSection({
 
       {comments.length === 0 ? (
         <p className="border border-line-soft bg-paper px-5 py-6 text-center font-serif-jp text-sm text-muted">
-          まだ口コミはありません。
+          {t("empty")}
         </p>
       ) : (
         <ul className="divide-y divide-line-soft border border-line-soft bg-paper">
@@ -219,10 +221,10 @@ export default function CommentSection({
             <li key={comment.id} className="px-5 py-4">
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-mincho text-sm text-ink">
-                  {comment.user?.name ?? "匿名ユーザー"}
+                  {comment.user?.name ?? t("anonymous")}
                 </span>
                 <span className="font-sans-jp text-[10px] tracking-[0.15em] text-muted">
-                  {formatDate(comment.created_at)}
+                  {formatDate(comment.created_at, locale)}
                 </span>
               </div>
               <p className="mt-2 whitespace-pre-wrap font-serif-jp text-sm leading-[1.9] text-ink">
@@ -237,7 +239,7 @@ export default function CommentSection({
                     className="inline-flex items-center gap-1 border border-line px-2.5 py-1 font-sans-jp text-[10px] tracking-[0.1em] text-muted transition-colors hover:border-bengara hover:text-bengara disabled:opacity-60"
                   >
                     <HiTrash className="h-3 w-3" aria-hidden="true" />
-                    削除
+                    {t("delete")}
                   </button>
                 </div>
               )}

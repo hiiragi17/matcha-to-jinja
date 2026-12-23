@@ -136,5 +136,90 @@
     "showOnMap": "{name} を地図で表示",
     "walk": "徒歩{minutes}分",
     "walkNote": "※徒歩分数は直線距離による概算です。実際の道のりとは異なる場合があります。"
+  },
+  "Login": {
+    "metaTitle": "ログイン",
+    "eyebrow": "ログイン / LOGIN",
+    "title": "ログイン",
+    "lead": "お気に入り登録や口コミ投稿には、ログインが必要です。",
+    "google": "Google でログイン",
+    "line": "LINE でログイン",
+    "mockLabel": "開発用 / MOCK",
+    "mockNote": "OAuth 連携が未設定のためモック用ログインを表示しています。Rails JWT 連携（#15）後に本番 OAuth に切り替えます。",
+    "agree": "ログインすると<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したものとみなします。",
+    "mockName": "表示名（任意）",
+    "mockPlaceholder": "ゲストさん",
+    "mockSubmitting": "ログイン中…",
+    "mockSubmit": "モックでログイン"
+  },
+  "Auth": {
+    "toLogin": "ログインへ"
+  },
+  "MyPage": {
+    "metaTitle": "マイページ",
+    "requiredEyebrow": "ログインが必要です / SIGN IN REQUIRED",
+    "title": "マイページ",
+    "required": "マイページのご利用にはログインが必要です。",
+    "eyebrow": "マイページ / MY PAGE",
+    "greeting": "こんにちは、{name}さん",
+    "guest": "ゲスト",
+    "greenteaLikes": "お気に入りの抹茶店",
+    "greenteaLikesText": "これまでに気になった抹茶スイーツのお店を一覧で。",
+    "templeLikes": "お気に入りの神社仏閣",
+    "templeLikesText": "参拝・散策で気に入った社寺をいつでも見返せます。",
+    "course": "モデルコース",
+    "courseText": "抹茶スイーツ店と神社仏閣を組み合わせて、自分だけの巡りコースを作成・保存できます。",
+    "profile": "プロフィール編集",
+    "profileText": "表示名を変更できます。",
+    "back": "マイページへ",
+    "favoritesEyebrow": "お気に入り / FAVORITES",
+    "greenteaHeading": "抹茶店",
+    "templeHeading": "神社仏閣",
+    "profileEyebrow": "マイページ / PROFILE"
+  },
+  "Profile": {
+    "required": "プロフィールの編集にはログインが必要です。",
+    "loadFailed": "プロフィールの取得に失敗しました。時間を置いてお試しください。",
+    "invalid": "入力内容を確認してください。",
+    "saveFailed": "保存に失敗しました。時間を置いてお試しください。",
+    "name": "表示名 / NAME *",
+    "nameRequired": "表示名は必須です",
+    "saved": "プロフィールを更新しました。",
+    "saving": "保存中…",
+    "save": "変更を保存"
+  },
+  "Comments": {
+    "reloadNeeded": "投稿は完了しましたが、表示の更新に失敗しました。ページを再読み込みしてください。",
+    "invalid": "投稿内容を確認してください。",
+    "postFailed": "投稿に失敗しました。時間を置いてお試しください。",
+    "confirmDelete": "この口コミを削除しますか？",
+    "forbidden": "この口コミを削除する権限がありません。",
+    "deleteFailed": "削除に失敗しました。",
+    "write": "口コミを書く / WRITE",
+    "placeholder": "感想や訪問のメモを残してみましょう",
+    "sending": "送信中…",
+    "post": "投稿する",
+    "required": "口コミの投稿にはログインが必要です。",
+    "empty": "まだ口コミはありません。",
+    "anonymous": "匿名ユーザー",
+    "delete": "削除"
+  },
+  "Likes": {
+    "failed": "通信に失敗しました。もう一度お試しください。",
+    "add": "お気に入りに追加",
+    "remove": "お気に入りを解除",
+    "required": "お気に入り一覧の表示にはログインが必要です。",
+    "expired": "ログインの有効期限が切れました。再度ログインしてください。",
+    "loadFailed": "お気に入りの取得に失敗しました。時間を置いてお試しください。",
+    "noGreenteas": "お気に入りに追加した抹茶店はまだありません。",
+    "noTemples": "お気に入りに追加した神社仏閣はまだありません。"
+  },
+  "NotFound": {
+    "eyebrow": "ページが見つかりません / NOT FOUND",
+    "title": "お探しのページは見つかりませんでした",
+    "moved": "URLが変更されたか、ページが削除された可能性があります。",
+    "retry": "トップページから再度お探しください。",
+    "top": "トップへ戻る",
+    "greenteas": "抹茶店を探す"
   }
 }

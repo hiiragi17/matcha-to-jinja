@@ -104,10 +104,10 @@ test.describe("/en を保ったまま移動できる", () => {
   }) => {
     await page.goto("/en/auth/login?callbackUrl=%2Fgreenteas");
     await expect(
-      page.locator("main").getByRole("link", { name: "利用規約" }),
+      page.locator("main").getByRole("link", { name: "Terms" }),
     ).toHaveAttribute("href", "/en/terms");
 
-    await page.getByRole("button", { name: /モックでログイン/ }).click();
+    await page.getByRole("button", { name: "Mock login" }).click();
     await expect(page).toHaveURL(/\/en\/greenteas$/);
   });
 });

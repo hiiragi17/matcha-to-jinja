@@ -136,5 +136,90 @@
     "showOnMap": "Show {name} on the map",
     "walk": "{minutes} min walk",
     "walkNote": "* Walking times are estimates based on straight-line distance and may differ from the actual route."
+  },
+  "Login": {
+    "metaTitle": "Log in",
+    "eyebrow": "LOGIN",
+    "title": "Log in",
+    "lead": "Log in to save favorites and post reviews.",
+    "google": "Continue with Google",
+    "line": "Continue with LINE",
+    "mockLabel": "MOCK (development)",
+    "mockNote": "OAuth is not configured, so a mock login is shown. It will be replaced with real OAuth after the Rails JWT integration (#15).",
+    "agree": "By logging in you agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
+    "mockName": "Display name (optional)",
+    "mockPlaceholder": "Guest",
+    "mockSubmitting": "Logging in…",
+    "mockSubmit": "Mock login"
+  },
+  "Auth": {
+    "toLogin": "Log in"
+  },
+  "MyPage": {
+    "metaTitle": "My page",
+    "requiredEyebrow": "SIGN IN REQUIRED",
+    "title": "My page",
+    "required": "Log in to use My page.",
+    "eyebrow": "MY PAGE",
+    "greeting": "Hello, {name}",
+    "guest": "Guest",
+    "greenteaLikes": "Favorite matcha shops",
+    "greenteaLikesText": "The matcha sweet shops that caught your eye.",
+    "templeLikes": "Favorite shrines and temples",
+    "templeLikesText": "Revisit the shrines and temples you liked.",
+    "course": "Model courses",
+    "courseText": "Combine matcha shops, shrines and temples into your own route and save it.",
+    "profile": "Edit profile",
+    "profileText": "Change your display name.",
+    "back": "Back to My page",
+    "favoritesEyebrow": "FAVORITES",
+    "greenteaHeading": "Matcha shops",
+    "templeHeading": "Shrines and temples",
+    "profileEyebrow": "PROFILE"
+  },
+  "Profile": {
+    "required": "Log in to edit your profile.",
+    "loadFailed": "Could not load your profile. Please try again later.",
+    "invalid": "Please check your input.",
+    "saveFailed": "Could not save. Please try again later.",
+    "name": "NAME *",
+    "nameRequired": "Display name is required",
+    "saved": "Your profile has been updated.",
+    "saving": "Saving…",
+    "save": "Save changes"
+  },
+  "Comments": {
+    "reloadNeeded": "Your review was posted, but the list could not be updated. Please reload the page.",
+    "invalid": "Please check your review.",
+    "postFailed": "Could not post your review. Please try again later.",
+    "confirmDelete": "Delete this review?",
+    "forbidden": "You do not have permission to delete this review.",
+    "deleteFailed": "Could not delete.",
+    "write": "WRITE A REVIEW",
+    "placeholder": "Share your impressions or notes from your visit",
+    "sending": "Sending…",
+    "post": "Post",
+    "required": "Log in to post a review.",
+    "empty": "There are no reviews yet.",
+    "anonymous": "Anonymous",
+    "delete": "Delete"
+  },
+  "Likes": {
+    "failed": "Something went wrong. Please try again.",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "required": "Log in to see your favorites.",
+    "expired": "Your session has expired. Please log in again.",
+    "loadFailed": "Could not load your favorites. Please try again later.",
+    "noGreenteas": "You have no favorite matcha shops yet.",
+    "noTemples": "You have no favorite shrines or temples yet."
+  },
+  "NotFound": {
+    "eyebrow": "NOT FOUND",
+    "title": "We could not find that page",
+    "moved": "The URL may have changed, or the page may have been removed.",
+    "retry": "Please start again from the top page.",
+    "top": "Back to top",
+    "greenteas": "Find matcha shops"
   }
 }
