@@ -1,3 +1,7 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 // データ取得中に表示するローダー。文言のみの箇所が各所に重複していたため共通化。
 
 type LoaderProps = {
@@ -7,10 +11,11 @@ type LoaderProps = {
 };
 
 export default function Loader({
-  label = "読み込み中…",
+  label,
   fullScreen = false,
   className,
 }: LoaderProps) {
+  const t = useTranslations("Loader");
   const indicator = (
     <div
       role="status"
@@ -22,7 +27,7 @@ export default function Loader({
         className="h-3 w-3 animate-spin rounded-full border border-line-soft border-t-olive"
       />
       <span className="font-sans-jp text-[10px] tracking-[0.3em] text-muted">
-        {label}
+        {label ?? t("loading")}
       </span>
     </div>
   );

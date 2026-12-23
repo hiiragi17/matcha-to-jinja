@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { Temple } from "@/types";
 import TempleCard from "@/components/temple/TempleCard";
 
@@ -6,14 +9,15 @@ type TempleListProps = {
 };
 
 export default function TempleList({ temples }: TempleListProps) {
+  const t = useTranslations("SpotList");
   if (temples.length === 0) {
     return (
       <div className="border border-line-soft bg-paper px-6 py-12 text-center">
         <p className="font-mincho text-base text-ink">
-          該当する神社仏閣が見つかりませんでした。
+          {t("emptyTemples")}
         </p>
         <p className="mt-2 font-sans-jp text-xs tracking-[0.1em] text-muted">
-          検索条件を変えてもう一度お試しください。
+          {t("emptyHint")}
         </p>
       </div>
     );

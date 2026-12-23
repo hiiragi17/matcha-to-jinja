@@ -30,11 +30,37 @@ vi.mock("@/i18n/navigation", async () => {
 // useTranslations / useLocale は Provider が必要なため、単体テストでは ja の文言で解決する。
 vi.mock("next-intl", async (importOriginal) => {
   const actual = await importOriginal<typeof import("next-intl")>();
-  const { default: messages } = await import("../../src/messages/ja.json");
+  const { default: messages } = await import("@/messages/ja.json");
   return {
     ...actual,
     useLocale: () => "ja",
     useTranslations: (namespace?: never) =>
-      actual.createTranslator({ locale: "ja", messages, namespace }),
+      actual.createTranslator({
+        locale: "ja",
+        messages,
+        namespace,
+        // キー漏れはテストを失敗させる。
+        onError: (error) => {
+          throw error;
+        },
+      }),
+  };
+});
+
+// サーバー側の翻訳も同じく ja の文言で解決する。
+vi.mock("next-intl/server", async () => {
+  const { createTranslator } = await vi.importActual<typeof import("next-intl")>("next-intl");
+  const { default: messages } = await import("@/messages/ja.json");
+  return {
+    setRequestLocale: () => {},
+    getTranslations: async ({ namespace }: { namespace?: never }) =>
+      createTranslator({
+        locale: "ja",
+        messages,
+        namespace,
+        onError: (error) => {
+          throw error;
+        },
+      }),
   };
 });

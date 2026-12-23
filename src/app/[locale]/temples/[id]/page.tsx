@@ -1,4 +1,6 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata, ResolvingMetadata } from "next";
+import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { HiArrowLeft } from "react-icons/hi2";
@@ -42,7 +44,8 @@ export async function generateMetadata(
     const { temple } = await getTemple(id, undefined, locale);
     return await buildSpotMetadata(temple.name, temple.description, parent, locale);
   } catch {
-    return { title: "神社の詳細" };
+    const t = await getTranslations({ locale: locale as Locale, namespace: "Temples" });
+    return { title: t("detailMetaTitle") };
   }
 }
 
@@ -63,6 +66,9 @@ export default async function TempleDetailPage({
   params: Promise<RouteParams>;
 }) {
   const { id, locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Temples" });
+  const tSpot = await getTranslations({ locale: locale as Locale, namespace: "Spot" });
   const session = await auth();
   const temple = await fetchTemple(id, locale, session?.railsJwt);
 
@@ -74,7 +80,7 @@ export default async function TempleDetailPage({
           className="inline-flex items-center gap-2 font-sans-jp text-xs tracking-[0.15em] text-olive transition-colors hover:text-olive-dark"
         >
           <HiArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          神社仏閣一覧へ
+          {t("back")}
         </Link>
       </div>
 
@@ -100,7 +106,7 @@ export default async function TempleDetailPage({
 
       <header className="mt-10 flex flex-col items-center text-center">
         <p className="font-sans-jp text-[10px] font-medium tracking-[0.4em] text-bengara">
-          神社仏閣 / SHRINES &amp; TEMPLES
+          {t("eyebrow")}
         </p>
         <h1 className="mt-3 font-mincho text-3xl font-semibold tracking-[0.06em] text-ink sm:text-4xl">
           {temple.name}
@@ -138,18 +144,20 @@ export default async function TempleDetailPage({
 
       <section className="mt-10">
         <h2 className="font-mincho text-lg tracking-[0.12em] text-ink">
-          基本情報
-          <span className="ml-3 font-sans-jp text-[10px] tracking-[0.3em] text-olive">
-            INFO
-          </span>
+          {t("info")}
+          {locale === "ja" && (
+            <span className="ml-3 font-sans-jp text-[10px] tracking-[0.3em] text-olive">
+              INFO
+            </span>
+          )}
         </h2>
         <dl className="mt-4 border border-line-soft bg-paper px-5 sm:px-7">
-          <InfoRow label="住所">{temple.address}</InfoRow>
-          <InfoRow label="アクセス">{temple.access}</InfoRow>
-          <InfoRow label="参拝時間">{temple.business_hours}</InfoRow>
-          <InfoRow label="定休日">{temple.holiday}</InfoRow>
+          <InfoRow label={tSpot("address")}>{temple.address}</InfoRow>
+          <InfoRow label={tSpot("access")}>{temple.access}</InfoRow>
+          <InfoRow label={tSpot("visitingHours")}>{temple.business_hours}</InfoRow>
+          <InfoRow label={tSpot("holiday")}>{temple.holiday}</InfoRow>
           {temple.phone_number && (
-            <InfoRow label="電話番号">{temple.phone_number}</InfoRow>
+            <InfoRow label={tSpot("phone")}>{temple.phone_number}</InfoRow>
           )}
           {temple.homepage && (
             <InfoRow label="HP">
@@ -172,7 +180,7 @@ export default async function TempleDetailPage({
 
       <section className="mt-12">
         <h2 className="font-mincho text-lg tracking-[0.12em] text-ink">
-          近くの抹茶店
+          {t("nearby")}
           <span className="ml-3 font-sans-jp text-[10px] tracking-[0.3em] text-olive">
             NEARBY ( within 1.5km )
           </span>
@@ -186,7 +194,7 @@ export default async function TempleDetailPage({
             }}
             spots={temple.nearby_greenteas}
             kind="greentea"
-            emptyMessage="近隣 1.5km 以内に登録された抹茶店はありません。"
+            emptyMessage={t("nearbyEmpty")}
           />
           <NearbySpotsList spots={temple.nearby_greenteas} kind="greentea" />
         </div>
@@ -194,10 +202,12 @@ export default async function TempleDetailPage({
 
       <section className="mt-12">
         <h2 className="font-mincho text-lg tracking-[0.12em] text-ink">
-          口コミ
-          <span className="ml-3 font-sans-jp text-[10px] tracking-[0.3em] text-olive">
-            REVIEWS
-          </span>
+          {t("reviews")}
+          {locale === "ja" && (
+            <span className="ml-3 font-sans-jp text-[10px] tracking-[0.3em] text-olive">
+              REVIEWS
+            </span>
+          )}
         </h2>
         <div className="mt-4">
           <CommentSection

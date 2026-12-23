@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import {
@@ -52,13 +52,13 @@ type GeoState =
   | { status: "requesting" }
   | { status: "granted"; origin: Origin; outsideKyoto: boolean }
   | { status: "denied" }
-  | { status: "error"; message: string };
+  | { status: "error"; reason: "unsupported" | "unavailable" };
 
 type FetchState =
   | { status: "idle" }
   | { status: "loading" }
   | { status: "success"; data: NearbyResponse }
-  | { status: "error"; message: string };
+  | { status: "error"; httpStatus?: number };
 
 function formatDistance(meters: number): string {
   if (meters < 1000) return `${meters}m`;
@@ -67,6 +67,7 @@ function formatDistance(meters: number): string {
 
 export default function NearbyMap() {
   const locale = useLocale();
+  const t = useTranslations("Nearby");
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
   const hasMapsConfig = Boolean(apiKey);
   const [geo, setGeo] = useState<GeoState>({ status: "idle" });
@@ -78,7 +79,7 @@ export default function NearbyMap() {
     if (!("geolocation" in navigator)) {
       setGeo({
         status: "error",
-        message: "お使いのブラウザは位置情報に対応していません。",
+        reason: "unsupported",
       });
       return;
     }
@@ -100,7 +101,7 @@ export default function NearbyMap() {
         } else {
           setGeo({
             status: "error",
-            message: "現在地を取得できませんでした。時間をおいて再度お試しください。",
+            reason: "unavailable",
           });
         }
       },
@@ -142,11 +143,10 @@ export default function NearbyMap() {
       })
       .catch((err: unknown) => {
         if (cancelled) return;
-        const message =
-          err instanceof ApiError
-            ? `近隣スポットの取得に失敗しました（${err.status}）。`
-            : "近隣スポットの取得に失敗しました。";
-        setFetchState({ status: "error", message });
+        setFetchState({
+          status: "error",
+          httpStatus: err instanceof ApiError ? err.status : undefined,
+        });
       });
     return () => {
       cancelled = true;
@@ -156,7 +156,7 @@ export default function NearbyMap() {
   if (!hasMapsConfig) {
     return (
       <ConfigError
-        message="Google Maps の API キーが設定されていません。NEXT_PUBLIC_GOOGLE_MAPS_API_KEY を .env.local に設定してください。"
+        message={t("noApiKey")}
       />
     );
   }
@@ -257,13 +257,14 @@ function RadiusSelector({
   onChange: (r: Radius) => void;
   disabled: boolean;
 }) {
+  const t = useTranslations("Nearby");
   return (
     <fieldset
       className="border border-line bg-paper px-5 py-4"
-      aria-label="検索半径"
+      aria-label={t("radius")}
     >
       <legend className="px-2 font-mincho text-sm tracking-[0.2em] text-olive">
-        検索半径
+        {t("radius")}
       </legend>
       <div className="flex flex-wrap gap-2">
         {RADIUS_OPTIONS.map((r) => {
@@ -299,10 +300,11 @@ function OriginMarker({
   origin: Origin;
   outsideKyoto: boolean;
 }) {
+  const t = useTranslations("Nearby");
   return (
     <AdvancedMarker
       position={origin}
-      title={outsideKyoto ? "京都市中心部" : "現在地"}
+      title={outsideKyoto ? t("kyotoCenter") : t("current")}
     >
       <Pin background="#4a90a4" borderColor="#3d3322" glyphColor="#fbf6e5" />
     </AdvancedMarker>
@@ -367,7 +369,8 @@ function SpotInfoHeader({
   kind: "greentea" | "temple";
   name: string;
 }) {
-  const label = kind === "greentea" ? "抹茶店" : "神社仏閣";
+  const t = useTranslations("Nearby");
+  const label = kind === "greentea" ? t("greentea") : t("temple");
   return (
     <div className="flex min-w-[180px] flex-col gap-1 pr-1 font-serif-jp text-ink">
       <span className="font-sans-jp text-[10px] tracking-[0.2em] text-muted">
@@ -387,19 +390,21 @@ function SpotInfo({
   spot: NearbySpot;
   outsideKyoto: boolean;
 }) {
+  const t = useTranslations("Nearby");
   const href = kind === "greentea" ? `/greenteas/${spot.id}` : `/temples/${spot.id}`;
   // 京都圏外では検索の基準が現在地ではなく京都市中心部になるため文言を切り替える。
-  const distancePrefix = outsideKyoto ? "京都市中心部から" : "現在地から";
   return (
     <div className="flex min-w-[180px] flex-col gap-1 font-serif-jp text-ink">
       <span className="font-sans-jp text-xs leading-snug text-muted">
-        {distancePrefix} {formatDistance(spot.distance_meters)}
+        {t(outsideKyoto ? "fromKyotoCenter" : "fromCurrent", {
+          distance: formatDistance(spot.distance_meters),
+        })}
       </span>
       <Link
         href={href}
         className="font-sans-jp text-xs leading-snug tracking-[0.15em] text-olive underline underline-offset-4 hover:text-olive-dark"
       >
-        詳細を見る →
+        {t("detailArrow")}
       </Link>
     </div>
   );
@@ -416,8 +421,9 @@ function StatusPanel({
   outsideKyoto: boolean;
   onRetry: () => void;
 }) {
+  const t = useTranslations("Nearby");
   if (geo.status === "requesting") {
-    return <Notice tone="info">現在地を取得中…</Notice>;
+    return <Notice tone="info">{t("requesting")}</Notice>;
   }
 
   // 位置情報が拒否・取得失敗でも京都市中心部のスポットは取得・表示を続けるため、
@@ -428,9 +434,9 @@ function StatusPanel({
       <Notice
         key="denied"
         tone="warn"
-        action={{ label: "もう一度試す", onClick: onRetry }}
+        action={{ label: t("retry"), onClick: onRetry }}
       >
-        位置情報の利用が拒否されました。ブラウザの設定で位置情報を許可してから再度お試しください。京都市中心部のスポットを表示しています。
+        {t("denied")}
       </Notice>,
     );
   } else if (geo.status === "error") {
@@ -438,28 +444,30 @@ function StatusPanel({
       <Notice
         key="geo-error"
         tone="warn"
-        action={{ label: "もう一度試す", onClick: onRetry }}
+        action={{ label: t("retry"), onClick: onRetry }}
       >
-        {geo.message}
+        {t(geo.reason)}
       </Notice>,
     );
   } else if (outsideKyoto) {
     notices.push(
       <Notice key="outside" tone="info">
-        現在地が京都府の外のようです。掲載スポットは京都のみのため、京都市中心部のまわりを表示しています。
+        {t("outside")}
       </Notice>,
     );
   }
   if (fetchState.status === "loading") {
     notices.push(
       <Notice key="loading" tone="info">
-        近隣スポットを検索中…
+        {t("searching")}
       </Notice>,
     );
   } else if (fetchState.status === "error") {
     notices.push(
       <Notice key="error" tone="warn">
-        {fetchState.message}
+        {fetchState.httpStatus === undefined
+          ? t("fetchFailed")
+          : t("fetchFailedStatus", { status: String(fetchState.httpStatus) })}
       </Notice>,
     );
   } else if (fetchState.status === "success") {
@@ -468,7 +476,7 @@ function StatusPanel({
     if (total === 0) {
       notices.push(
         <Notice key="empty" tone="info">
-          指定した範囲には登録されたスポットがありません。半径を広げてお試しください。
+          {t("noSpots")}
         </Notice>,
       );
     }
@@ -519,23 +527,24 @@ function SpotLists({
   outsideKyoto: boolean;
   onSelect: (s: SelectedSpot) => void;
 }) {
+  const t = useTranslations("Nearby");
   return (
     <div className="flex flex-col gap-3">
       {/* 京都圏外では距離の基準が現在地ではなく京都市中心部であることを明示する。 */}
       {outsideKyoto && (
         <p className="font-serif-jp text-xs leading-relaxed text-muted">
-          ※ 距離は京都市中心部からの目安です（現在地が京都府外のため）。
+          {t("distanceNote")}
         </p>
       )}
       <section className="grid gap-6 lg:grid-cols-2">
         <SpotColumn
-          title="抹茶店"
+          title={t("greentea")}
           kind="greentea"
           spots={data.greenteas}
           onSelect={onSelect}
         />
         <SpotColumn
-          title="神社仏閣"
+          title={t("temple")}
           kind="temple"
           spots={data.temples}
           onSelect={onSelect}
@@ -556,6 +565,7 @@ function SpotColumn({
   spots: NearbySpot[];
   onSelect: (s: SelectedSpot) => void;
 }) {
+  const t = useTranslations("Nearby");
   const isGreentea = kind === "greentea";
   return (
     <div className="border border-line bg-paper">
@@ -567,14 +577,14 @@ function SpotColumn({
               isGreentea ? "text-matcha" : "text-bengara"
             }`}
           >
-            {spots.length} 件
+            {t("count", { count: spots.length })}
           </span>
         </h2>
         <Hairline width={28} />
       </header>
       {spots.length === 0 ? (
         <p className="px-5 py-6 text-center font-serif-jp text-sm text-muted">
-          該当するスポットはありません。
+          {t("noneInColumn")}
         </p>
       ) : (
         <ul className="divide-y divide-line-soft">
@@ -586,7 +596,7 @@ function SpotColumn({
                   type="button"
                   onClick={() => onSelect({ kind, spot: s })}
                   className="flex flex-1 items-center gap-3 text-left"
-                  aria-label={`${s.name} を地図で表示`}
+                  aria-label={t("showOnMap", { name: s.name })}
                 >
                   {isGreentea ? (
                     <ChawanIcon size={22} color="#608060" />
@@ -604,7 +614,7 @@ function SpotColumn({
                   href={href}
                   className="font-sans-jp text-xs tracking-[0.15em] text-olive underline underline-offset-4 hover:text-olive-dark"
                 >
-                  詳細
+                  {t("detail")}
                 </Link>
               </li>
             );

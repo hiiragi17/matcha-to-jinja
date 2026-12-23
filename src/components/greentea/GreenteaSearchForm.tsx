@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useState, useTransition } from "react";
@@ -21,6 +22,7 @@ function parseGenreIds(searchParams: URLSearchParams): number[] {
 }
 
 export default function GreenteaSearchForm({ genres }: GreenteaSearchFormProps) {
+  const t = useTranslations("SearchForm");
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -79,20 +81,20 @@ export default function GreenteaSearchForm({ genres }: GreenteaSearchFormProps) 
     >
       <label className="flex flex-1 flex-col gap-1.5 sm:self-start">
         <span className="font-sans-jp text-[11px] tracking-[0.2em] text-olive">
-          キーワード / KEYWORD
+          {t("keyword")}
         </span>
         <input
           type="search"
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
-          placeholder="キーワードで検索"
+          placeholder={t("placeholder")}
           className="h-10 border border-line bg-washi px-3 font-serif-jp text-sm text-ink placeholder:text-muted/60 focus:border-olive focus:outline-none"
         />
       </label>
 
       <fieldset className="flex flex-col gap-1.5">
         <legend className="font-sans-jp text-[11px] tracking-[0.2em] text-olive">
-          ジャンル / GENRE（複数選択可）
+          {t("genre")}
         </legend>
         <div className="flex flex-wrap gap-2">
           {genres.map((genre) => {
@@ -125,7 +127,7 @@ export default function GreenteaSearchForm({ genres }: GreenteaSearchFormProps) 
           disabled={isPending}
           className="h-10 border border-olive bg-olive px-5 font-mincho text-[13px] tracking-[0.15em] text-paper transition-colors hover:bg-olive-dark disabled:opacity-60"
         >
-          検索
+          {t("submit")}
         </button>
         {hasFilter && (
           <button
@@ -134,7 +136,7 @@ export default function GreenteaSearchForm({ genres }: GreenteaSearchFormProps) 
             disabled={isPending}
             className="h-10 border border-line bg-paper px-4 font-mincho text-[13px] tracking-[0.15em] text-ink transition-colors hover:bg-washi-bg disabled:opacity-60"
           >
-            クリア
+            {t("clear")}
           </button>
         )}
       </div>
