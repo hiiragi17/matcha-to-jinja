@@ -1,1 +1,39 @@
-{}
+{
+  "Header": {
+    "homeLabel": "抹茶と神社。 トップへ",
+    "favorites": "お気に入り",
+    "login": "ログイン"
+  },
+  "UserMenu": {
+    "guest": "ゲスト",
+    "open": "ユーザーメニューを開く",
+    "mypage": "マイページ",
+    "logout": "ログアウト"
+  },
+  "Navigation": {
+    "top": "トップ",
+    "greenteas": "抹茶スイーツ",
+    "temples": "神社仏閣",
+    "nearby": "現在地から"
+  },
+  "BottomTabBar": {
+    "label": "モバイルナビゲーション",
+    "home": "ホーム",
+    "greenteas": "抹茶",
+    "temples": "神社",
+    "nearby": "現在地",
+    "my": "マイ"
+  },
+  "Footer": {
+    "terms": "利用規約",
+    "privacy": "プライバシー",
+    "contact": "お問い合わせ",
+    "disclaimer": "本サイトは非公式のファンサイトであり、掲載している店舗・神社仏閣とは一切関係ありません。掲載情報・画像の出典はそれぞれの店舗・施設および公式サイトに帰属します。"
+  },
+  "Home": {
+    "lead": "折角京都に来たのなら、<br></br>抹茶スイーツ店と神社仏閣<br></br>どちらも欲張って巡ってみよう。",
+    "greenteas": "抹茶スイーツを探す",
+    "temples": "神社仏閣を探す",
+    "nearby": "現在地から両方を探す"
+  }
+}

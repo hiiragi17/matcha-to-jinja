@@ -1,1 +1,39 @@
-{}
+{
+  "Header": {
+    "homeLabel": "Matcha to Jinja, go to the top page",
+    "favorites": "Favorites",
+    "login": "Log in"
+  },
+  "UserMenu": {
+    "guest": "Guest",
+    "open": "Open user menu",
+    "mypage": "My page",
+    "logout": "Log out"
+  },
+  "Navigation": {
+    "top": "Top",
+    "greenteas": "Matcha sweets",
+    "temples": "Shrines & temples",
+    "nearby": "Nearby"
+  },
+  "BottomTabBar": {
+    "label": "Mobile navigation",
+    "home": "Home",
+    "greenteas": "Matcha",
+    "temples": "Shrines",
+    "nearby": "Nearby",
+    "my": "Me"
+  },
+  "Footer": {
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "disclaimer": "This is an unofficial fan site and is not affiliated with any of the shops, shrines or temples listed. Information and images belong to the respective shops, facilities and official websites."
+  },
+  "Home": {
+    "lead": "Since you are in Kyoto,<br></br>why not enjoy both<br></br>matcha sweets and shrines?",
+    "greenteas": "Find matcha sweets",
+    "temples": "Find shrines and temples",
+    "nearby": "Find both near you"
+  }
+}

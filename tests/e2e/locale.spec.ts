@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // 多言語化の基盤（next-intl の [locale] ルーティング）の確認。
-// 文言の英語化はまだ行っていないため、見るのは URL・<html lang>・404 のみ。
+// 文言の英語化は途中のため、文言を見るのは英語化済みの共通部分とトップのみ。
 
 test.describe("ロケールのルーティング", () => {
   test("ja は接頭辞なしの既存 URL で、<html lang> が ja になる", async ({
@@ -29,7 +29,7 @@ test.describe("ロケールのルーティング", () => {
         hrefs: ["/en", "/en/greenteas", "/en/temples", "/en/nearby"],
       },
       {
-        nav: page.locator("nav[aria-label='モバイルナビゲーション']"),
+        nav: page.locator("nav[aria-label='Mobile navigation']"),
         hrefs: [
           "/en",
           "/en/greenteas",
@@ -88,10 +88,10 @@ test.describe("/en を保ったまま移動できる", () => {
   test("フッターと一覧のリンクが /en 付きになる", async ({ page }) => {
     await page.goto("/en");
     await expect(
-      page.locator("footer").getByRole("link", { name: "利用規約" }),
+      page.locator("footer").getByRole("link", { name: "Terms" }),
     ).toHaveAttribute("href", "/en/terms");
     await expect(
-      page.locator("footer").getByRole("link", { name: "プライバシー" }),
+      page.locator("footer").getByRole("link", { name: "Privacy" }),
     ).toHaveAttribute("href", "/en/privacy");
 
     await page.goto("/en/greenteas");
@@ -109,5 +109,33 @@ test.describe("/en を保ったまま移動できる", () => {
 
     await page.getByRole("button", { name: /モックでログイン/ }).click();
     await expect(page).toHaveURL(/\/en\/greenteas$/);
+  });
+});
+
+test.describe("言語の切替", () => {
+  test("クエリを保ったまま ja と en を行き来でき、共通部分の文言が変わる", async ({
+    page,
+  }) => {
+    await page.goto("/greenteas?page=1");
+    const header = page.getByRole("banner");
+    await header.getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/en\/greenteas\?page=1$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(header.getByRole("link", { name: "Log in" })).toBeVisible();
+    await expect(page.getByRole("contentinfo")).toContainText("unofficial fan site");
+
+    await header.getByRole("link", { name: "日本語" }).click();
+    await expect(page).toHaveURL(/\/greenteas\?page=1$/);
+    await expect(page).not.toHaveURL(/\/en\//);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(header.getByRole("link", { name: "ログイン" })).toBeVisible();
+  });
+
+  test("/en のトップは英語になる", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.getByRole("link", { name: /Find matcha sweets/ })).toHaveAttribute(
+      "href",
+      "/en/greenteas",
+    );
   });
 });

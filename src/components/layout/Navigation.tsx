@@ -1,12 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export const NAV_LINKS = [
-  { href: "/", label: "トップ" },
-  { href: "/greenteas", label: "抹茶スイーツ" },
-  { href: "/temples", label: "神社仏閣" },
-  { href: "/nearby", label: "現在地から" },
+  { href: "/", key: "top" },
+  { href: "/greenteas", key: "greenteas" },
+  { href: "/temples", key: "temples" },
+  { href: "/nearby", key: "nearby" },
 ] as const;
 
 function isActive(pathname: string, href: string) {
@@ -22,6 +23,7 @@ export default function Navigation({
   orientation = "horizontal",
 }: NavigationProps) {
   const pathname = usePathname();
+  const t = useTranslations("Navigation");
   return (
     <ul
       className={
@@ -43,7 +45,7 @@ export default function Navigation({
                   : "border-transparent text-muted hover:text-ink"
               }`}
             >
-              {link.label}
+              {t(link.key)}
             </Link>
           </li>
         );
