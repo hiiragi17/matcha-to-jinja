@@ -1,5 +1,5 @@
 import type { GreenteaDetailResponse, GreenteaListResponse } from "@/types";
-import { apiClient, buildQuery } from "./client";
+import { apiClient, buildQuery, withLocale } from "./client";
 
 export type GreenteaSearchParams = {
   page?: number;
@@ -16,8 +16,9 @@ export type GreenteaSearchParams = {
 export function getGreenteas(
   params?: GreenteaSearchParams,
   authToken?: string,
+  locale?: string,
 ): Promise<GreenteaListResponse> {
-  return apiClient<GreenteaListResponse>(`/greenteas${buildQuery(params)}`, {
+  return apiClient<GreenteaListResponse>(withLocale(`/greenteas${buildQuery(params)}`, locale), {
     authToken,
   });
 }
@@ -25,6 +26,7 @@ export function getGreenteas(
 export function getGreentea(
   id: number | string,
   authToken?: string,
+  locale?: string,
 ): Promise<GreenteaDetailResponse> {
-  return apiClient<GreenteaDetailResponse>(`/greenteas/${id}`, { authToken });
+  return apiClient<GreenteaDetailResponse>(withLocale(`/greenteas/${id}`, locale), { authToken });
 }

@@ -110,7 +110,8 @@ next-intl（`ja` 既定 / `en`）。追跡 issue は #191、API 側は greentea_
 - **サーバーコンポーネントの文言**: `getTranslations({ locale, namespace })` のようにロケールを明示する。全ルートに付随する `src/app/not-found.tsx` の `setRequestLocale("ja")` がリクエスト単位のロケールを上書きするため、省略すると `/en` でも日本語になる。ロケールを受け取れない共通部品（Header / Footer など）は Client Component にして Provider の文言を使う。
 - **404**: 存在しない URL は `src/app/not-found.tsx`（`<html>` から自前で描画。ロケールを特定できないため既定の ja 固定）、ページ内の `notFound()` は `src/app/[locale]/not-found.tsx`。`[locale]/[...rest]/page.tsx` でキャッチする方式は、Next 16 でサーバー描画されず（`<html id="__next_error__">` に落ちてクライアント描画になる）使えない。
 - **proxy の除外**: `api` / `_next` / 拡張子付きファイルに加え、拡張子のない `opengraph-image` / `twitter-image` も除外している（書き換えられると 404 になる）。メタデータ画像を増やしたら `src/proxy.ts` の matcher と `src/i18n/__tests__/routing.test.ts` に足すこと。
-- **管理画面（/admin）は翻訳対象外**（日本語のまま）。
+- **API のロケール**: 公開画面は `lib/api/` の関数に現在のロケールを渡し、`?locale=en` を付ける（ja は付けない）。SWR のキーにもロケールを含める。
+- **管理画面（/admin）は翻訳対象外**（日本語のまま）。管理画面の API 呼び出しにはロケールを渡さない（英語の値を編集して日本語の列を上書きしないため）。
 
 ## コーディング規約
 

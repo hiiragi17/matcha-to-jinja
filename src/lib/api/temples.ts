@@ -1,5 +1,5 @@
 import type { TempleDetailResponse, TempleListResponse } from "@/types";
-import { apiClient, buildQuery } from "./client";
+import { apiClient, buildQuery, withLocale } from "./client";
 
 export type TempleSearchParams = {
   page?: number;
@@ -14,8 +14,9 @@ export type TempleSearchParams = {
 export function getTemples(
   params?: TempleSearchParams,
   authToken?: string,
+  locale?: string,
 ): Promise<TempleListResponse> {
-  return apiClient<TempleListResponse>(`/temples${buildQuery(params)}`, {
+  return apiClient<TempleListResponse>(withLocale(`/temples${buildQuery(params)}`, locale), {
     authToken,
   });
 }
@@ -23,6 +24,7 @@ export function getTemples(
 export function getTemple(
   id: number | string,
   authToken?: string,
+  locale?: string,
 ): Promise<TempleDetailResponse> {
-  return apiClient<TempleDetailResponse>(`/temples/${id}`, { authToken });
+  return apiClient<TempleDetailResponse>(withLocale(`/temples/${id}`, locale), { authToken });
 }

@@ -17,14 +17,15 @@ import { buildSpotMetadata } from "@/lib/utils/metadata";
 import { isSafeExternalUrl } from "@/lib/utils/safeExternalUrl";
 import type { TempleDetail } from "@/types";
 
-type RouteParams = { id: string };
+type RouteParams = { locale: string; id: string };
 
 async function fetchTemple(
   id: string,
+  locale: string,
   authToken?: string,
 ): Promise<TempleDetail> {
   try {
-    const { temple } = await getTemple(id, authToken);
+    const { temple } = await getTemple(id, authToken, locale);
     return temple;
   } catch (e) {
     if (e instanceof ApiError && e.status === 404) notFound();
@@ -36,10 +37,10 @@ export async function generateMetadata(
   { params }: { params: Promise<RouteParams> },
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  const { id } = await params;
+  const { id, locale } = await params;
   try {
-    const { temple } = await getTemple(id);
-    return await buildSpotMetadata(temple.name, temple.description, parent);
+    const { temple } = await getTemple(id, undefined, locale);
+    return await buildSpotMetadata(temple.name, temple.description, parent, locale);
   } catch {
     return { title: "神社の詳細" };
   }
@@ -61,9 +62,9 @@ export default async function TempleDetailPage({
 }: {
   params: Promise<RouteParams>;
 }) {
-  const { id } = await params;
+  const { id, locale } = await params;
   const session = await auth();
-  const temple = await fetchTemple(id, session?.railsJwt);
+  const temple = await fetchTemple(id, locale, session?.railsJwt);
 
   return (
     <article className="mx-auto w-full max-w-5xl px-6 py-12 md:px-12">

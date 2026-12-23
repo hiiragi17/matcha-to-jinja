@@ -6,6 +6,9 @@ import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 // 切替先の言語の表記で出す（読めない言語の画面に来ても、自分の言語を見つけられるように）。
+const CLASS_NAME =
+  "whitespace-nowrap font-sans-jp text-xs tracking-[0.06em] text-muted transition-colors hover:text-ink";
+
 const TARGETS = {
   ja: { locale: "en", text: "EN", name: "English" },
   en: { locale: "ja", text: "日本語", name: undefined },
@@ -22,11 +25,16 @@ function SwitchLink({ query }: { query: string }) {
       lang={target.locale}
       hrefLang={target.locale}
       aria-label={target.name}
-      className="whitespace-nowrap font-sans-jp text-xs tracking-[0.06em] text-muted transition-colors hover:text-ink"
+      className={CLASS_NAME}
     >
       {target.text}
     </Link>
   );
+}
+
+// クエリが分かる前に押すと条件が落ちるため、それまでは押せない表示にする。
+function SwitchPlaceholder() {
+  return <span className={CLASS_NAME}>{TARGETS[useLocale()].text}</span>;
 }
 
 function SwitchLinkWithQuery() {
@@ -37,7 +45,7 @@ function SwitchLinkWithQuery() {
 // useSearchParams は Suspense がないと静的ページを CSR に落とすため、境界で包む。
 export default function LanguageSwitcher() {
   return (
-    <Suspense fallback={<SwitchLink query="" />}>
+    <Suspense fallback={<SwitchPlaceholder />}>
       <SwitchLinkWithQuery />
     </Suspense>
   );

@@ -98,7 +98,7 @@ describe("/temples page — SSR 境界", () => {
     expect(getTemplesMock).toHaveBeenCalledWith({
       page: 9,
       q: { name_cont: undefined, temple_areas_area_id_eq_any: [1, 2] },
-    });
+    }, undefined, "ja");
   });
 
   it("area= が空文字のときは未指定として扱う（Number('')=0 による誤絞り込みを防ぐ）", async () => {
@@ -113,6 +113,6 @@ describe("/temples page — SSR 境界", () => {
     expect(getTemplesMock).toHaveBeenCalledWith({
       page: 1,
       q: { name_cont: undefined, temple_areas_area_id_eq_any: undefined },
-    });
+    }, undefined, "ja");
   });
 });

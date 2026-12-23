@@ -41,7 +41,7 @@ describe("/greenteas/[id] page — SSR 境界", () => {
     const { default: Page } = await import("@/app/[locale]/greenteas/[id]/page");
 
     await expect(
-      Page({ params: Promise.resolve({ id: "999" }) }),
+      Page({ params: Promise.resolve({ locale: "ja", id: "999" }) }),
     ).rejects.toThrow("NEXT_NOT_FOUND");
 
     expect(notFoundMock).toHaveBeenCalledTimes(1);
@@ -52,7 +52,7 @@ describe("/greenteas/[id] page — SSR 境界", () => {
     const { default: Page } = await import("@/app/[locale]/greenteas/[id]/page");
 
     await expect(
-      Page({ params: Promise.resolve({ id: "1" }) }),
+      Page({ params: Promise.resolve({ locale: "ja", id: "1" }) }),
     ).rejects.toBeInstanceOf(ApiError);
     expect(notFoundMock).not.toHaveBeenCalled();
   });

@@ -122,6 +122,7 @@ test.describe("言語の切替", () => {
     await expect(page).toHaveURL(/\/en\/greenteas\?page=1$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(header.getByRole("link", { name: "Log in" })).toBeVisible();
+    await expect(header.getByRole("link", { name: /go to the top page/ })).toBeVisible();
     await expect(page.getByRole("contentinfo")).toContainText("unofficial fan site");
 
     await header.getByRole("link", { name: "日本語" }).click();

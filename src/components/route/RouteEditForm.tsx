@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
 import useSWR from "swr";
@@ -14,23 +15,24 @@ type RouteEditFormProps = {
   id: string;
 };
 
-type SwrKey = readonly [string, string];
+type SwrKey = readonly [string, string, string];
 
 // 編集フォームは初期値ロードに認証が必要なため、クライアントで取得してから
 // RouteBuilder（mode=edit）へ initial を渡す。
 export default function RouteEditForm({ id }: RouteEditFormProps) {
   const authToken = useAuthToken();
+  const locale = useLocale();
   const callbackUrl = `/routes/${id}/edit`;
   const handleSessionExpired = useSessionExpiredHandler(callbackUrl);
 
-  const fetcher = ([, token]: SwrKey): Promise<RouteDetailResponse> =>
-    getRoute(id, token);
+  const fetcher = ([, token, lang]: SwrKey): Promise<RouteDetailResponse> =>
+    getRoute(id, token, lang);
 
   const { data, error, isLoading } = useSWR<
     RouteDetailResponse,
     ApiError,
     SwrKey | null
-  >(authToken ? ([`/routes/${id}`, authToken] as const) : null, fetcher);
+  >(authToken ? ([`/routes/${id}`, authToken, locale] as const) : null, fetcher);
 
   const sessionExpired = !!error && isUnauthorized(error);
   useEffect(() => {

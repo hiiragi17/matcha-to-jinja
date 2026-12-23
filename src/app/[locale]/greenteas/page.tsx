@@ -43,6 +43,7 @@ export default async function GreenteasPage({
   params: Promise<{ locale: string }>;
   searchParams: Promise<SearchParams>;
 }) {
+  const { locale } = await routeParams;
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
   const genreIds = normalizeIds(sp.genre);
@@ -54,8 +55,8 @@ export default async function GreenteasPage({
         name_cont: sp.q,
         greentea_genres_genre_id_eq_any: genreIds.length > 0 ? genreIds : undefined,
       },
-    }),
-    getGenres(),
+    }, undefined, locale),
+    getGenres(locale),
   ]);
 
   const preservedQuery = buildPreservedQuery(sp);
@@ -66,7 +67,6 @@ export default async function GreenteasPage({
     const params = new URLSearchParams(preservedQuery);
     if (meta.total_pages > 1) params.set("page", String(meta.total_pages));
     const query = params.toString();
-    const { locale } = await routeParams;
     redirect(localizePath(query ? `/greenteas?${query}` : "/greenteas", locale));
   }
 

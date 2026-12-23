@@ -1,3 +1,6 @@
+"use client";
+
+// not-found の setRequestLocale("ja") がリクエスト単位のロケールを上書きするため、Provider の文言を読む。
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
