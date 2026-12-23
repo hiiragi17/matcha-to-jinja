@@ -37,7 +37,7 @@ export const privacyEn: LegalDocument = {
     {
       heading: "3. Cookies",
       paragraphs: [
-        "This site uses cookies to manage your login state (session management). You can disable cookies in your browser settings, but some features may then become unavailable.",
+        "This site uses cookies to manage your login state (session management) and to remember your display language. You can disable cookies in your browser settings, but some features may then become unavailable.",
       ],
     },
     {

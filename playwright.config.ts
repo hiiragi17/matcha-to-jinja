@@ -15,6 +15,8 @@ export default defineConfig({
   workers: 1,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
+    // 言語の自動振り分けがあるため、既定は ja のブラウザとして実行する（en は個別に指定する）。
+    locale: "ja-JP",
     baseURL: BASE_URL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",

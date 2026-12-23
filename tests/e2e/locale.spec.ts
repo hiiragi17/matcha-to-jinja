@@ -52,14 +52,33 @@ test.describe("ロケールのルーティング", () => {
     }
   });
 
-  test("Accept-Language が英語でも、自動では /en に飛ばさない", async ({
+  test("Accept-Language が英語なら、接頭辞の無い URL は /en になる", async ({
     browser,
   }) => {
     const context = await browser.newContext({ locale: "en-US" });
     const page = await context.newPage();
-    await page.goto("/");
-    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/greenteas?page=1");
+    await expect(page).toHaveURL(/\/en\/greenteas\?page=1$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await context.close();
+  });
+
+  test("切替で選んだ言語は、ブラウザの言語より優先して保たれる", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: "en-US" });
+    const page = await context.newPage();
+    await page.goto("/greenteas");
+    await page.getByRole("banner").getByRole("link", { name: "日本語" }).click();
+    await expect(page).toHaveURL(/\/greenteas$/);
+    await expect(page).not.toHaveURL(/\/en\//);
+
+    await page.goto("/temples");
+    await expect(page).not.toHaveURL(/\/en\//);
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    const cookie = (await context.cookies()).find((c) => c.name === "NEXT_LOCALE");
+    expect(cookie?.value).toBe("ja");
+    expect(cookie?.expires).toBeGreaterThan(Date.now() / 1000 + 60 * 60 * 24 * 300);
     await context.close();
   });
 

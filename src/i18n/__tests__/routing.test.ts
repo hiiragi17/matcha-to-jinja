@@ -9,7 +9,7 @@ describe("routing", () => {
   });
 
   it("翻訳が揃うまでは Accept-Language / Cookie による自動振り分けをしない", () => {
-    expect(routing.localeDetection).toBe(false);
+    expect(routing.localeDetection).toBe(true);
   });
 });
 

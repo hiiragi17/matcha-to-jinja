@@ -14,7 +14,9 @@ test.describe("一覧・詳細・現在地の英語表示", () => {
     await expect(page.getByRole("link", { name: "Back to matcha shops" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Shop information" })).toBeVisible();
 
-    await page.goto("/greenteas");
+    // /en を見た後は Cookie で英語が保たれるので、ja へは言語切替で戻る。
+    await page.goto("/en/greenteas");
+    await page.getByRole("banner").getByRole("link", { name: "日本語" }).click();
     await expect(
       page.getByRole("heading", { level: 1, name: "抹茶店をさがす" }),
     ).toBeVisible();
