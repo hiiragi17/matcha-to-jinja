@@ -18,9 +18,11 @@ export function getGreenteas(
   params?: GreenteaSearchParams,
   authToken?: string,
   locale?: string,
+  signal?: AbortSignal,
 ): Promise<GreenteaListResponse> {
   return apiClient<GreenteaListResponse>(withLocale(`/greenteas${buildQuery(params)}`, locale), {
     authToken,
+    signal,
   });
 }
 

@@ -16,9 +16,11 @@ export function getTemples(
   params?: TempleSearchParams,
   authToken?: string,
   locale?: string,
+  signal?: AbortSignal,
 ): Promise<TempleListResponse> {
   return apiClient<TempleListResponse>(withLocale(`/temples${buildQuery(params)}`, locale), {
     authToken,
+    signal,
   });
 }
 
