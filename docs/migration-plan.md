@@ -68,6 +68,8 @@ app/controllers/api/v1/
 
 各エンドポイントのレスポンス形式：
 
+表示言語は `?locale=en` で切り替える（未指定は ja）。キー構造は同じで値だけが英語になり、英語の値が無い項目は日本語にフォールバックする（詳細は `docs/api-contract-checklist.md`「表示言語」）。
+
 #### GET /api/v1/greenteas
 ```json
 {

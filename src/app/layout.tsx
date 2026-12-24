@@ -1,18 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { SITE_URL } from "@/lib/utils/siteUrl";
 
 // メタデータは opengraph-image.tsx / twitter-image.tsx と同じセグメント（ここ）に置く。
 // 子レイアウトで openGraph / twitter を定義すると親の画像が引き継がれず、og:image が消える。
-const DEFAULT_SITE_URL = "https://matcha-to-jinja.vercel.app";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL;
-const METADATA_BASE = (() => {
-  try {
-    return new URL(SITE_URL);
-  } catch {
-    return new URL(DEFAULT_SITE_URL);
-  }
-})();
-
 const SITE_DESCRIPTION =
   "京都の抹茶スイーツ店と神社仏閣を、近さでつなぐ非公式ガイド。お店のそばの神社、神社のそばの甘味処を見つけられます。";
 
@@ -22,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | 抹茶と神社。",
   },
   description: SITE_DESCRIPTION,
-  metadataBase: METADATA_BASE,
+  metadataBase: SITE_URL,
   openGraph: {
     type: "website",
     locale: "ja_JP",

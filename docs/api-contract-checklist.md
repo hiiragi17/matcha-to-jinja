@@ -20,6 +20,13 @@
 - `src/lib/api/client.ts` が `${NEXT_PUBLIC_API_URL}/api/v1${endpoint}` を組み立てる。
 - 下表の「実パス」は curl 用にプレフィックス込みで記載（`http://localhost:3001/api/v1/...`）。
 
+## 表示言語（`?locale=`）
+
+- 読み取り系（一覧・詳細・`genres`・`areas`・`nearby`・ルート・いいね一覧など）は `?locale=en` で英語の値を返す。フロントは ja では付けない。
+- キーの構造は変わらず、値だけが切り替わる。対象はスポットの `name, description, address, access, business_hours, holiday` と、ジャンル・エリアの `name`。
+- 英語の値が無い項目は日本語にフォールバックする。未対応の `locale` は ja 扱い。口コミ本文は翻訳しない。
+- 管理 API は `?locale` の影響を受けず、日本語の列と `*_en` 列をそのまま返す。
+
 ## 確認の進め方
 
 各行について、Rails を `bin/rails server -p 3001` で起動し curl で叩き、
