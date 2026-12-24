@@ -23,21 +23,23 @@ export default async function EditTemplePage({
     return <SessionExpired callbackUrl={`/admin/temples/${id}/edit`} />;
   }
 
-  const [templeResult, { areas }] = await Promise.all([
-    getAdminTemple(templeId, session.railsJwt).catch((e: unknown) => {
-      const status = getErrorStatus(e);
-      if (status === 404) return null;
-      if (status === 401) return "expired" as const;
-      throw e;
-    }),
-    getAreas(),
-  ]);
+  const areasPromise = getAreas();
+  // 401 の判定前に getAreas() が失敗しても、ログアウトの画面は出せるようにする。
+  // 失敗そのものは、下で await したときに投げ直される。
+  areasPromise.catch(() => {});
+  const templeResult = await getAdminTemple(templeId, session.railsJwt).catch((e: unknown) => {
+    const status = getErrorStatus(e);
+    if (status === 404) return null;
+    if (status === 401) return "expired" as const;
+    throw e;
+  });
 
   if (templeResult === "expired") {
     return <SessionExpired callbackUrl={`/admin/temples/${id}/edit`} />;
   }
   if (!templeResult) notFound();
   const { temple } = templeResult;
+  const { areas } = await areasPromise;
 
   return (
     <div>

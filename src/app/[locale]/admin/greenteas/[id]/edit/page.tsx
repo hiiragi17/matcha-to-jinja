@@ -19,21 +19,23 @@ export default async function EditGreenteaPage({
     return <SessionExpired callbackUrl={`/admin/greenteas/${id}/edit`} />;
   }
 
-  const [greenteaResult, { genres }] = await Promise.all([
-    getAdminGreentea(Number(id), session.railsJwt).catch((e: unknown) => {
-      const status = getErrorStatus(e);
-      if (status === 404) return null;
-      if (status === 401) return "expired" as const;
-      throw e;
-    }),
-    getGenres(),
-  ]);
+  const genresPromise = getGenres();
+  // 401 の判定前に getGenres() が失敗しても、ログアウトの画面は出せるようにする。
+  // 失敗そのものは、下で await したときに投げ直される。
+  genresPromise.catch(() => {});
+  const greenteaResult = await getAdminGreentea(Number(id), session.railsJwt).catch((e: unknown) => {
+    const status = getErrorStatus(e);
+    if (status === 404) return null;
+    if (status === 401) return "expired" as const;
+    throw e;
+  });
 
   if (greenteaResult === "expired") {
     return <SessionExpired callbackUrl={`/admin/greenteas/${id}/edit`} />;
   }
   if (!greenteaResult) notFound();
   const { greentea } = greenteaResult;
+  const { genres } = await genresPromise;
 
   return (
     <div>
