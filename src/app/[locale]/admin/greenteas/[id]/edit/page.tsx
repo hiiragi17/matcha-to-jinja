@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GreenteaForm from "@/components/admin/GreenteaForm";
-import { getGenres, getGreentea } from "@/lib/api";
+import { getGenres } from "@/lib/api";
 import { getErrorStatus } from "@/lib/api";
+import { getAdminGreentea } from "@/lib/api/admin/greenteas";
+import { auth } from "@/lib/auth";
+import SessionExpired from "@/components/admin/SessionExpired";
 
 export default async function EditGreenteaPage({
   params,
@@ -11,14 +14,24 @@ export default async function EditGreenteaPage({
 }) {
   const { id } = await params;
 
+  const session = await auth();
+  if (!session?.railsJwt) {
+    return <SessionExpired callbackUrl={`/admin/greenteas/${id}/edit`} />;
+  }
+
   const [greenteaResult, { genres }] = await Promise.all([
-    getGreentea(id).catch((e: unknown) => {
-      if (getErrorStatus(e) === 404) return null;
+    getAdminGreentea(Number(id), session.railsJwt).catch((e: unknown) => {
+      const status = getErrorStatus(e);
+      if (status === 404) return null;
+      if (status === 401) return "expired" as const;
       throw e;
     }),
     getGenres(),
   ]);
 
+  if (greenteaResult === "expired") {
+    return <SessionExpired callbackUrl={`/admin/greenteas/${id}/edit`} />;
+  }
   if (!greenteaResult) notFound();
   const { greentea } = greenteaResult;
 

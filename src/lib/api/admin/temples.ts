@@ -1,7 +1,16 @@
-import type { Temple, TempleInput } from "@/types";
+import type { AdminTemple, Temple, TempleInput } from "@/types";
 import { apiClient } from "../client";
 
 type TempleResponse = { temple: Temple };
+
+// 編集フォームの初期値。公開の詳細には英語の列が無く、それを初期値にすると
+// 保存で英語の値を空にしてしまうため、編集では必ずこちらを使う。
+export function getAdminTemple(
+  id: number,
+  authToken: string,
+): Promise<{ temple: AdminTemple }> {
+  return apiClient<{ temple: AdminTemple }>(`/admin/temples/${id}`, { authToken });
+}
 
 export function createTemple(
   input: TempleInput,
