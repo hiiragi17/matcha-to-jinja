@@ -5,6 +5,11 @@ import AdminNav from "@/components/admin/AdminNav";
 
 export const metadata = { title: "管理画面" };
 
+// 管理画面はログインが必要なので静的生成しない（配下のページ全部に効く）。
+// 静的生成すると、API が応答しないときにビルドが失敗し、件数やジャンル・エリアの一覧も
+// デプロイ時点のまま固定される。
+export const dynamic = "force-dynamic";
+
 export default async function AdminLayout({
   children,
 }: {
