@@ -63,6 +63,18 @@ describe("モックの ?locale=en", () => {
     expect((await search("Tsujiri")).greenteas).toEqual([]);
   });
 
+  it("空白だけの訳は日本語に戻る", async () => {
+    await mockClient("/admin/greenteas/1", {
+      ...admin,
+      method: "PATCH",
+      body: JSON.stringify({ name_en: " \u3000 " }),
+    });
+    const res = await mockClient<GreenteaDetailResponse>(
+      "/greenteas/1?locale=en",
+    );
+    expect(res.greentea.name).toBe("茶寮都路里");
+  });
+
   it("管理 API は英語の列を返し、空にした項目は公開側で日本語に戻る", async () => {
     const before = await mockClient<{ greentea: { name_en?: string } }>(
       "/admin/greenteas/1",

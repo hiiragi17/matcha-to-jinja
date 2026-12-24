@@ -13,12 +13,17 @@ const SPOT_ATTRIBUTES = [
 
 export type MockNamed = { id: number; name: string; name_en?: string | null };
 
+// Rails の `presence` と同じく、空白だけの訳は未入力として扱う。
+function isPresent(value: unknown): value is string {
+  return typeof value === "string" && value.trim() !== "";
+}
+
 export function localizeNamed<T extends MockNamed>(
   record: T,
   locale: string | null,
 ): { id: number; name: string } {
   const { name_en, ...rest } = record;
-  return { ...rest, name: locale === "en" && name_en ? name_en : record.name };
+  return { ...rest, name: locale === "en" && isPresent(name_en) ? name_en : record.name };
 }
 
 export function localizeSpot<T extends object>(
@@ -30,7 +35,7 @@ export function localizeSpot<T extends object>(
     const key = `${attribute}_en` satisfies keyof SpotEnglishColumns;
     const english = result[key];
     delete result[key];
-    if (locale === "en" && english) result[attribute] = english;
+    if (locale === "en" && isPresent(english)) result[attribute] = english;
   }
   for (const association of ["genres", "areas"] as const) {
     const records = result[association] as MockNamed[] | undefined;
