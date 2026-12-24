@@ -3,6 +3,7 @@ import { apiClient, buildQuery, withLocale } from "./client";
 
 export type TempleSearchParams = {
   page?: number;
+  per_page?: number;
   q?: {
     name_cont?: string;
     // 複数エリア選択（OR検索）。Rails 側の Ransack allowlist が受け付ける
@@ -15,9 +16,11 @@ export function getTemples(
   params?: TempleSearchParams,
   authToken?: string,
   locale?: string,
+  signal?: AbortSignal,
 ): Promise<TempleListResponse> {
   return apiClient<TempleListResponse>(withLocale(`/temples${buildQuery(params)}`, locale), {
     authToken,
+    signal,
   });
 }
 

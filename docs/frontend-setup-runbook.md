@@ -164,6 +164,7 @@ Preview URL は毎回変わり OAuth に登録できないため、Auth.js v5 �
 1. 🧑 Vercel にカスタムドメイン `matcha-to-jinja.com` を設定。
 2. 🧑 Cloud Run に `api.matcha-to-jinja.com` を割当 + SSL。
 3. 🧑 Production 環境変数を本番値に：`NEXT_PUBLIC_API_URL=https://api.matcha-to-jinja.com` / `AUTH_URL=https://matcha-to-jinja.com` / `NEXT_PUBLIC_USE_MOCK=false`。
+   - `NEXT_PUBLIC_SITE_URL=https://matcha-to-jinja.com` も設定して再デプロイし、`/robots.txt` と `/sitemap.xml` の URL が新しいドメインになっていることを確認する（未設定だと `vercel.app` の URL が出る）。
 4. 🧑 OAuth プロバイダの本番リダイレクト URI を確認。Rails の CORS を本番ドメインに更新。
 5. ✅ 本番ドメインでログイン含む主要フローが動作する。
 
