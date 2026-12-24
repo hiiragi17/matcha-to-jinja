@@ -37,6 +37,7 @@ import {
   seedGreenteaComments,
   seedTempleComments,
 } from "./data";
+import { localizeNamed, localizeSpot } from "./localize";
 import {
   addGreenteaComment,
   addGreenteaLike,
@@ -168,8 +169,22 @@ export async function mockClient<T>(
   // mock モードの単一の真実: 公開取得（list/detail/likes/nearby）も管理 CRUD も、
   // 同じ可変ストアを参照する。seed から遅延初期化されるため、admin の
   // create/update/delete が一覧・詳細に即座に反映される（Phase 1 で予告した切替）。
-  const mockGreenteas = getMockGreenteas(seedGreenteas);
-  const mockTemples = getMockTemples(seedTemples);
+  const storedGreenteas = getMockGreenteas(seedGreenteas);
+  const storedTemples = getMockTemples(seedTemples);
+  // 管理 API は英語の列を含む生の値を扱い、それ以外は公開 API の見え方にする。
+  const isAdmin = path.startsWith("/admin/");
+  const locale = method === "GET" ? params.get("locale") : null;
+  const mockGreenteas = isAdmin
+    ? storedGreenteas
+    : storedGreenteas.map((g) => localizeSpot(g, locale));
+  const mockTemples = isAdmin
+    ? storedTemples
+    : storedTemples.map((t) => localizeSpot(t, locale));
+  // 名前検索は実 API と同じく、表示言語に関係なく日本語の name 列だけを見る。
+  const matchingIds = (spots: { id: number; name: string }[], term: string) =>
+    new Set(
+      spots.filter((s) => s.name.toLowerCase().includes(term)).map((s) => s.id),
+    );
 
   if (method === "GET") {
     if (path === "/greenteas") {
@@ -179,7 +194,8 @@ export async function mockClient<T>(
 
       let items = mockGreenteas;
       if (nameCont) {
-        items = items.filter((g) => g.name.toLowerCase().includes(nameCont));
+        const ids = matchingIds(storedGreenteas, nameCont);
+        items = items.filter((g) => ids.has(g.id));
       }
       if (genreIds.length > 0) {
         items = items.filter((g) =>
@@ -227,7 +243,8 @@ export async function mockClient<T>(
 
       let items = mockTemples;
       if (nameCont) {
-        items = items.filter((t) => t.name.toLowerCase().includes(nameCont));
+        const ids = matchingIds(storedTemples, nameCont);
+        items = items.filter((t) => ids.has(t.id));
       }
       if (areaIds.length > 0) {
         items = items.filter((t) =>
@@ -267,11 +284,13 @@ export async function mockClient<T>(
     }
 
     if (path === "/areas") {
-      return { areas: mockAreas } satisfies AreaListResponse as T;
+      const areas = mockAreas.map((a) => localizeNamed(a, locale));
+      return { areas } satisfies AreaListResponse as T;
     }
 
     if (path === "/genres") {
-      return { genres: mockGenres } satisfies GenreListResponse as T;
+      const genres = mockGenres.map((g) => localizeNamed(g, locale));
+      return { genres } satisfies GenreListResponse as T;
     }
 
     if (path === "/nearby") {
