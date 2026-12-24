@@ -554,6 +554,17 @@ export async function mockClient<T>(
   }
 
   if (method === "GET") {
+    // Admin: 編集フォーム用の詳細（英語の列を含む生の値）
+    const adminDetailMatch = path.match(/^\/admin\/(greentea|temple)s\/(\d+)$/);
+    if (adminDetailMatch) {
+      requireMockAdmin(headers);
+      const [, kind, rawId] = adminDetailMatch;
+      const list = kind === "greentea" ? mockGreenteas : mockTemples;
+      const spot = list.find((s) => s.id === Number(rawId));
+      if (!spot) notFound(endpoint);
+      return { [kind]: spot } as T;
+    }
+
     // Admin: 口コミ一覧（横断）
     if (path === "/admin/comments") {
       requireMockAdmin(headers);

@@ -15,16 +15,17 @@ import {
   greenteaFormSchema,
   type GreenteaFormValues,
 } from "@/lib/validation/greentea";
-import type { Genre, Greentea } from "@/types";
+import type { Genre, AdminGreentea } from "@/types";
+import EnglishFields from "./EnglishFields";
 import ImageUrlField from "./ImageUrlField";
 
 type GreenteaFormProps = {
   genres: Genre[];
   mode: "create" | "edit";
-  initial?: Greentea;
+  initial?: AdminGreentea;
 };
 
-function toDefaults(initial?: Greentea): Partial<GreenteaFormValues> {
+function toDefaults(initial?: AdminGreentea): Partial<GreenteaFormValues> {
   return {
     name: initial?.name ?? "",
     description: initial?.description ?? "",
@@ -33,6 +34,12 @@ function toDefaults(initial?: Greentea): Partial<GreenteaFormValues> {
     phone_number: initial?.phone_number ?? "",
     business_hours: initial?.business_hours ?? "",
     holiday: initial?.holiday ?? "",
+    name_en: initial?.name_en ?? "",
+    description_en: initial?.description_en ?? "",
+    address_en: initial?.address_en ?? "",
+    access_en: initial?.access_en ?? "",
+    business_hours_en: initial?.business_hours_en ?? "",
+    holiday_en: initial?.holiday_en ?? "",
     homepage: initial?.homepage ?? "",
     closed: initial?.closed ?? false,
     img: initial?.img ?? "",
@@ -147,6 +154,8 @@ export default function GreenteaForm({
           registration={register("homepage")}
         />
       </div>
+
+      <EnglishFields register={(field) => register(field)} />
 
       <ImageUrlField
         id="img"

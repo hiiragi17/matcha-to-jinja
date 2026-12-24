@@ -1,7 +1,16 @@
-import type { Greentea, GreenteaInput } from "@/types";
+import type { AdminGreentea, Greentea, GreenteaInput } from "@/types";
 import { apiClient } from "../client";
 
 type GreenteaResponse = { greentea: Greentea };
+
+// 編集フォームの初期値。公開の詳細には英語の列が無く、それを初期値にすると
+// 保存で英語の値を空にしてしまうため、編集では必ずこちらを使う。
+export function getAdminGreentea(
+  id: number,
+  authToken: string,
+): Promise<{ greentea: AdminGreentea }> {
+  return apiClient<{ greentea: AdminGreentea }>(`/admin/greenteas/${id}`, { authToken });
+}
 
 export function createGreentea(
   input: GreenteaInput,

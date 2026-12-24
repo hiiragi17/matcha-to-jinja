@@ -12,7 +12,8 @@ import {
   templeFormSchema,
   type TempleFormValues,
 } from "@/lib/validation/temple";
-import type { Area, Temple } from "@/types";
+import type { Area, AdminTemple } from "@/types";
+import EnglishFields from "./EnglishFields";
 import ImageUrlField from "./ImageUrlField";
 
 // edit モードでは initial を必須にして、initial 無しの edit という不正状態を
@@ -20,9 +21,9 @@ import ImageUrlField from "./ImageUrlField";
 // リダイレクトし、偽の成功になってしまうため）。
 type TempleFormProps =
   | { areas: Area[]; mode: "create"; initial?: never }
-  | { areas: Area[]; mode: "edit"; initial: Temple };
+  | { areas: Area[]; mode: "edit"; initial: AdminTemple };
 
-function toDefaults(initial?: Temple): Partial<TempleFormValues> {
+function toDefaults(initial?: AdminTemple): Partial<TempleFormValues> {
   return {
     name: initial?.name ?? "",
     description: initial?.description ?? "",
@@ -31,6 +32,12 @@ function toDefaults(initial?: Temple): Partial<TempleFormValues> {
     phone_number: initial?.phone_number ?? "",
     business_hours: initial?.business_hours ?? "",
     holiday: initial?.holiday ?? "",
+    name_en: initial?.name_en ?? "",
+    description_en: initial?.description_en ?? "",
+    address_en: initial?.address_en ?? "",
+    access_en: initial?.access_en ?? "",
+    business_hours_en: initial?.business_hours_en ?? "",
+    holiday_en: initial?.holiday_en ?? "",
     homepage: initial?.homepage ?? "",
     img: initial?.img ?? "",
     // 未入力（新規）は number 入力で NaN になり、スキーマ側で必須エラーになる。
@@ -143,6 +150,8 @@ export default function TempleForm(props: TempleFormProps) {
           registration={register("homepage")}
         />
       </div>
+
+      <EnglishFields register={(field) => register(field)} />
 
       <ImageUrlField
         id="img"

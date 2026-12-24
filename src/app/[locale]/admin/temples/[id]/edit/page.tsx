@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import TempleForm from "@/components/admin/TempleForm";
-import { getAreas, getTemple } from "@/lib/api";
+import { getAreas } from "@/lib/api";
 import { getErrorStatus } from "@/lib/api";
+import { getAdminTemple } from "@/lib/api/admin/temples";
+import { auth } from "@/lib/auth";
+import SessionExpired from "@/components/admin/SessionExpired";
 
 export default async function EditTemplePage({
   params,
@@ -15,16 +18,28 @@ export default async function EditTemplePage({
     notFound();
   }
 
-  const [templeResult, { areas }] = await Promise.all([
-    getTemple(templeId).catch((e: unknown) => {
-      if (getErrorStatus(e) === 404) return null;
-      throw e;
-    }),
-    getAreas(),
-  ]);
+  const session = await auth();
+  if (!session?.railsJwt) {
+    return <SessionExpired callbackUrl={`/admin/temples/${id}/edit`} />;
+  }
 
+  const areasPromise = getAreas();
+  // 401 の判定前に getAreas() が失敗しても、ログアウトの画面は出せるようにする。
+  // 失敗そのものは、下で await したときに投げ直される。
+  areasPromise.catch(() => {});
+  const templeResult = await getAdminTemple(templeId, session.railsJwt).catch((e: unknown) => {
+    const status = getErrorStatus(e);
+    if (status === 404) return null;
+    if (status === 401) return "expired" as const;
+    throw e;
+  });
+
+  if (templeResult === "expired") {
+    return <SessionExpired callbackUrl={`/admin/temples/${id}/edit`} />;
+  }
   if (!templeResult) notFound();
   const { temple } = templeResult;
+  const { areas } = await areasPromise;
 
   return (
     <div>

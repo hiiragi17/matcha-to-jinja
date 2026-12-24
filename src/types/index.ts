@@ -8,8 +8,8 @@ export type {
   AdminComment,
   AdminCommentListResponse,
 } from "./comment";
-export type { Greentea, GreenteaInput } from "./greentea";
-export type { Temple, TempleInput } from "./temple";
+export type { AdminGreentea, Greentea, GreenteaInput } from "./greentea";
+export type { AdminTemple, Temple, TempleInput } from "./temple";
 export type {
   GreenteaLike,
   TempleLike,
@@ -41,3 +41,4 @@ export type {
   GenreListResponse,
   NearbyResponse,
 } from "./api";
+export type { SpotEnglishColumns, SpotEnglishInput } from "./english";
